@@ -9,6 +9,6 @@
  */
 window.GEOQUIZ_CONFIG = Object.freeze({
   GAME_NAME: "Confini Strani — Quiz del giorno",
-  SHARE_URL: "",
+  SHARE_URL: "https://confini-strani-quiz.mailserissimadajeroma.workers.dev",
   launchDate: "2026-12-14"
 });
