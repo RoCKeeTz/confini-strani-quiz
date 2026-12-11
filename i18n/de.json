@@ -100,5 +100,13 @@
   "share.line1": "{name} · Quiz des Tages Nr. {n}",
   "share.line3": "{score} km · 🔥 {streak} Tage in Folge",
   "share.line3one": "{score} km · 🔥 1 Tag in Folge",
-  "share.line4": "Spiel die heutige Serie 👇"
+  "share.line4": "Spiel die heutige Serie 👇",
+  "app.credit": "Ein Spiel von Confini Strani",
+  "home.plateCaption": "Taf. I — Die Welt und ihre Grenzen",
+  "home.indexTitle": "Inhalt der Serie",
+  "home.indexRound": "Runde {n}",
+  "home.doneStamp": "Abgestempelt · {score} km",
+  "home.doneText": "Die heutige Serie ist abgeschlossen. Komm morgen für die nächste Expedition wieder.",
+  "home.viewSummary": "Zusammenfassung ansehen",
+  "map.caption": "Robinson-Projektion · zum Erkunden ziehen oder zoomen"
 }

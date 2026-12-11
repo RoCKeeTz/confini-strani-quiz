@@ -100,5 +100,13 @@
   "share.line1": "{name} · Quiz del giorno #{n}",
   "share.line3": "{score} km · 🔥 {streak} giorni di fila",
   "share.line3one": "{score} km · 🔥 1 giorno di fila",
-  "share.line4": "Gioca la serie di oggi 👇"
+  "share.line4": "Gioca la serie di oggi 👇",
+  "app.credit": "Un gioco di Confini Strani",
+  "home.plateCaption": "Tav. I — Il mondo e i suoi confini",
+  "home.indexTitle": "Indice della serie",
+  "home.indexRound": "round {n}",
+  "home.doneStamp": "Visto apposto · {score} km",
+  "home.doneText": "Serie di oggi completata. Torna domani per la prossima spedizione.",
+  "home.viewSummary": "Vedi il riepilogo",
+  "map.caption": "Proiezione Robinson · trascina o pizzica per esplorare"
 }

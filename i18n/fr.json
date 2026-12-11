@@ -100,5 +100,13 @@
   "share.line1": "{name} · Quiz du jour n° {n}",
   "share.line3": "{score} km · 🔥 {streak} jours d'affilée",
   "share.line3one": "{score} km · 🔥 1 jour d'affilée",
-  "share.line4": "Jouez la série du jour 👇"
+  "share.line4": "Jouez la série du jour 👇",
+  "app.credit": "Un jeu de Confini Strani",
+  "home.plateCaption": "Pl. I — Le monde et ses frontières",
+  "home.indexTitle": "Index du jour",
+  "home.indexRound": "manche {n}",
+  "home.doneStamp": "Tamponné · {score} km",
+  "home.doneText": "La série du jour est terminée. Revenez demain pour la prochaine expédition.",
+  "home.viewSummary": "Voir le récapitulatif",
+  "map.caption": "Projection Robinson · glissez ou pincez pour explorer"
 }

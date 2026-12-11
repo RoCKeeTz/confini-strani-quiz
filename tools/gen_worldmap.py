@@ -1,4 +1,4 @@
-"""Genera assets/world.svg da Natural Earth 1:50m (admin-0 countries), proiezione Equal Earth."""
+"""Genera assets/world.svg da Natural Earth 1:50m (admin-0 countries), proiezione Robinson."""
 import json, math, sys, os
 
 NE_PATH, COUNTRIES_PATH, OUT_PATH = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -16,27 +16,31 @@ SOV_NAME_TO_ISO = {}  # riempito dai dati: SOVEREIGNT -> ISO del paese sovrano
 LAT_MIN, LAT_MAX = -60.0, 84.0
 WIDTH = 1000.0
 
-A1, A2, A3, A4 = 1.340264, -0.081106, 0.000893, 0.003796
-M = math.sqrt(3) / 2
+# Robinson (1963): tabella di Snyder, interpolazione lineare ogni 5 gradi
+ROB_X = [1.0000, 0.9986, 0.9954, 0.9900, 0.9822, 0.9730, 0.9600, 0.9427, 0.9216, 0.8962,
+         0.8679, 0.8350, 0.7986, 0.7597, 0.7186, 0.6732, 0.6213, 0.5722, 0.5322]
+ROB_Y = [0.0000, 0.0620, 0.1240, 0.1860, 0.2480, 0.3100, 0.3720, 0.4340, 0.4958, 0.5571,
+         0.6176, 0.6769, 0.7346, 0.7903, 0.8435, 0.8936, 0.9394, 0.9761, 1.0000]
 
-def equal_earth(lon, lat):
-    lam, phi = math.radians(lon), math.radians(lat)
-    th = math.asin(M * math.sin(phi))
-    t2 = th * th
-    t6 = t2 * t2 * t2
-    x = lam * math.cos(th) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)))
-    y = th * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))
+def robinson(lon, lat):
+    a = min(abs(lat), 90.0) / 5.0
+    i = min(int(a), 17)
+    f = a - i
+    px = ROB_X[i] + (ROB_X[i + 1] - ROB_X[i]) * f
+    py = ROB_Y[i] + (ROB_Y[i + 1] - ROB_Y[i]) * f
+    x = 0.8487 * px * math.radians(lon)
+    y = 1.3523 * py * (1 if lat >= 0 else -1)
     return x, y
 
-X_MAX = equal_earth(180, 0)[0]
-Y_TOP = equal_earth(0, LAT_MAX)[1]
-Y_BOT = equal_earth(0, LAT_MIN)[1]
+X_MAX = robinson(180, 0)[0]
+Y_TOP = robinson(0, LAT_MAX)[1]
+Y_BOT = robinson(0, LAT_MIN)[1]
 SCALE = WIDTH / (2 * X_MAX)
 HEIGHT = round((Y_TOP - Y_BOT) * SCALE)
 
 def proj(lon, lat):
     lat = max(LAT_MIN, min(LAT_MAX, lat))
-    x, y = equal_earth(lon, lat)
+    x, y = robinson(lon, lat)
     return (x + X_MAX) * SCALE, (Y_TOP - y) * SCALE
 
 def dp(points, tol):
@@ -175,7 +179,17 @@ def main():
 def render(paths, bboxes, game):
     MARKER_MAX = 9.0  # paesi con ingombro < 9 unità (~0,9% della larghezza) ricevono un marcatore
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {int(WIDTH)} {HEIGHT}" id="worldmap">',
-           "<!-- Confini: Natural Earth 1:50m admin-0 (pubblico dominio), proiezione Equal Earth. -->"]
+           "<!-- Confini: Natural Earth 1:50m admin-0 (pubblico dominio), proiezione Robinson. -->"]
+    # contorno del mondo (oceano) e reticolato, solo decorativi
+    edge = [proj(-180, la) for la in range(int(LAT_MIN), int(LAT_MAX) + 1)]
+    edge += [proj(180, la) for la in range(int(LAT_MAX), int(LAT_MIN) - 1, -1)]
+    out.append('<path id="sphere" class="sphere" pointer-events="none" d="M' + "L".join(f"{x:.1f} {y:.1f}" for x, y in edge) + 'Z"/>')
+    grat = []
+    for lo in range(-150, 181, 30):
+        grat.append("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in (proj(lo, la) for la in range(-60, 85, 4))))
+    for la in range(-60, 85, 30):
+        grat.append("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in (proj(lo, la) for lo in range(-180, 181, 6))))
+    out.append('<path id="graticule" class="graticule" pointer-events="none" fill="none" d="' + "".join(grat) + '"/>')
     out.append('<g id="land-other">')
     if "other" in paths:
         out.append(f'<path class="land" fill-rule="evenodd" d="{paths["other"]}"/>')

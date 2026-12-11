@@ -1,4 +1,4 @@
-# Confini Strani — Quiz del giorno (v1)
+# RareBorders — quiz di geografia quotidiano (v1)
 
 Gioco web giornaliero di geografia, versione giocabile della pagina social "Confini Strani".
 Sito statico: HTML, CSS e JavaScript vanilla, senza dipendenze, senza backend, senza tracciamento.
@@ -339,7 +339,7 @@ Tutto in `config.js`:
 
 ```js
 window.GEOQUIZ_CONFIG = Object.freeze({
-  GAME_NAME: "Confini Strani — Quiz del giorno",  // nome mostrato ovunque e nel testo condiviso
+  GAME_NAME: "RareBorders",  // nome mostrato ovunque e nel testo condiviso
   SHARE_URL: "",                                   // es. "https://confini-strani.pages.dev": diventa l'ultima riga del testo condiviso
   launchDate: "2026-12-14"                         // data della serie #1 (deve essere la prima data di days.json)
 });
@@ -351,14 +351,16 @@ Il nome non è scritto in nessun altro file. Lasciando `SHARE_URL` vuoto il test
 
 ```
 /index.html           guscio della pagina (nessun testo visibile scritto a mano)
-/styles.css           stile mobile-first, tema chiaro/scuro automatico
+/styles.css           stile mobile-first, stile "passaporto vintage", solo tema chiaro
 /app.js               logica del gioco
 /config.js            GAME_NAME, SHARE_URL, launchDate
 /data/days.json       tutte le serie, una per data
 /data/countries.json  194 paesi: iso2, continente, nomi nelle 6 lingue (+ alias accettati, coordinate per la mappa)
 /i18n/it.json …/pt.json  testi dell'interfaccia (stesse chiavi in tutti i file; chiave mancante → inglese)
-/assets/world.svg     mappa del mondo in proiezione Equal Earth (Confini da Natural Earth, pubblico dominio)
+/assets/world.svg     mappa del mondo in proiezione Robinson (Confini da Natural Earth, pubblico dominio)
 /tools/gen_worldmap.py script che rigenera world.svg da Natural Earth 1:50m (non serve al sito)
+/tools/build_preview.py crea lo zip di anteprima apribile con doppio clic (serie anticipate a oggi, produzione invariata)
+/tools/prompt-ai-studio-passaporto.md prompt usato con Google AI Studio per il design
 /README.md
 ```
 

@@ -375,30 +375,95 @@
   // ------------------------------------------------------------------ schermata: home
   function renderHome() {
     const started = S.today && S.today.answers.length > 0;
+    const finished = S.today && S.today.finished;
     const next = started ? S.today.answers.length + 1 : 1;
+    const streak = currentStreak();
+
+    let plate = null;
+    if (MAP_TEMPLATE) {
+      const svg = MAP_TEMPLATE.cloneNode(true);
+      svg.removeAttribute('id');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      svg.setAttribute('viewBox', WORLD_VIEW.join(' '));
+      const markers = svg.querySelector('#markers');
+      if (markers) markers.remove();
+      for (const node of svg.querySelectorAll('[id]')) node.removeAttribute('id');
+      plate = el('figure', { class: 'atlas-plate' },
+        el('div', { class: 'atlas-frame' }, svg),
+        el('figcaption', { class: 'atlas-caption', text: t('home.plateCaption') }));
+    }
+
+    const romans = ['I', 'II', 'III', 'IV', 'V'];
+    const indexItems = [];
+    for (let i = 0; i < TOTAL_ROUNDS; i++) {
+      const catLabel = i < RARITY_ROUNDS
+        ? t('cat.' + series.rarityRounds[i].category)
+        : t('round.quiz');
+      indexItems.push(el('li', { class: 'index-row' },
+        el('span', { class: 'index-cat' },
+          el('span', { class: 'index-num', text: romans[i] + ' · ' }),
+          catLabel),
+        el('span', { class: 'index-dots', 'aria-hidden': 'true' }),
+        el('span', { class: 'index-round', text: t('home.indexRound', { n: i + 1 }) })));
+    }
+
+    const ctaBlock = finished
+      ? el('div', { class: 'home-done' },
+          el('p', { class: 'done-stamp', text: t('home.doneStamp', { score: S.today.score }) }),
+          el('p', { text: t('home.doneText') }),
+          el('div', { class: 'btn-row' },
+            el('button', {
+              type: 'button', class: 'btn btn-primary',
+              text: t('home.viewSummary'),
+              onclick: () => setScreen(renderFinal)
+            })),
+          countdownBlock())
+      : el('div', { class: 'home-cta' },
+          el('button', {
+            type: 'button', class: 'btn btn-primary', id: 'btnPlay',
+            text: started ? t('home.resume', { n: next }) : t('home.play'),
+            onclick: startOrResume
+          }),
+          el('p', { class: 'home-how', text: t('home.how') }));
+
     return [
-      el('h1', { tabindex: '-1', text: CFG.GAME_NAME || '' }),
-      el('div', { class: 'home-meta' },
-        el('span', { text: t('home.series', { n: seriesNumber }) }),
-        el('span', { text: formatSeriesDate(todayDate) })),
-      el('p', { class: 'streak-pill', text: t('home.streak', { n: currentStreak() }) }),
-      el('div', { class: 'card' },
-        el('p', { text: t('home.tagline') }),
-        el('p', { class: 'muted small', text: t('home.how') })),
-      el('button', {
-        type: 'button', class: 'btn btn-primary', id: 'btnPlay',
-        text: started ? t('home.resume', { n: next }) : t('home.play'),
-        onclick: startOrResume
-      })
+      el('section', { class: 'passport-cover' },
+        el('div', { class: 'passport-head' },
+          el('div', null,
+            el('h1', { class: 'passport-title', tabindex: '-1', text: CFG.GAME_NAME || '' }),
+            el('p', { class: 'passport-sub', text: t('home.tagline') }),
+            el('div', { class: 'home-meta' },
+              el('span', { text: t('home.series', { n: seriesNumber }) }),
+              el('span', { 'aria-hidden': 'true', text: '·' }),
+              el('span', { text: formatSeriesDate(todayDate) }))),
+          streak > 0 ? el('p', { class: 'streak-pill', text: t('home.streak', { n: streak }) }) : null),
+        plate,
+        ctaBlock,
+        el('div', { class: 'airmail-bar', 'aria-hidden': 'true' }),
+        el('div', { class: 'home-index' },
+          el('h2', { class: 'home-index-title', text: t('home.indexTitle') }),
+          el('ol', { class: 'index-list' }, indexItems)),
+        el('footer', { class: 'passport-footer' },
+          el('span', { text: t('app.credit') }),
+          CFG.SHARE_URL ? el('a', {
+            class: 'footer-link',
+            href: CFG.SHARE_URL,
+            text: CFG.SHARE_URL.replace(/^https?:\/\//, '')
+          }) : null))
     ];
   }
 
   function renderUnavailable() {
+    const streak = currentStreak();
     return [
-      el('h1', { tabindex: '-1', text: t('unavailable.title') }),
-      el('p', { class: 'muted', text: t('unavailable.text') }),
-      el('p', { class: 'streak-pill', text: t('home.streak', { n: currentStreak() }) }),
-      countdownBlock()
+      el('section', { class: 'passport-cover' },
+        el('h1', { tabindex: '-1', text: t('unavailable.title') }),
+        el('p', { class: 'muted', text: t('unavailable.text') }),
+        streak > 0 ? el('p', { class: 'streak-pill', text: t('home.streak', { n: streak }) }) : null,
+        el('div', { class: 'airmail-bar', 'aria-hidden': 'true' }),
+        countdownBlock())
     ];
   }
 
@@ -428,10 +493,23 @@
     const ans = S.today ? S.today.answers : [];
     const pips = [];
     for (let i = 0; i < TOTAL_ROUNDS; i++) {
-      let cls = 'round-pip';
-      if (i < ans.length) cls += ' ' + pipClassFor(ans[i]);
-      else if (i === idx) cls += ' active';
-      pips.push(el('span', { class: cls }));
+      if (i < ans.length) {
+        const cls = pipClassFor(ans[i]);
+        pips.push(el('span', { class: 'round-pip ' + cls, text: cls === 'pip-miss' ? '✕' : '✓' }));
+      } else if (i === idx) {
+        const plane = document.createElementNS(SVG_NS, 'svg');
+        plane.setAttribute('viewBox', '0 0 24 24');
+        plane.setAttribute('width', '13');
+        plane.setAttribute('height', '13');
+        plane.setAttribute('aria-hidden', 'true');
+        const p = document.createElementNS(SVG_NS, 'path');
+        p.setAttribute('d', 'M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z');
+        p.setAttribute('fill', 'currentColor');
+        plane.appendChild(p);
+        pips.push(el('span', { class: 'round-pip active' }, plane));
+      } else {
+        pips.push(el('span', { class: 'round-pip', text: '○' }));
+      }
     }
     return el('div', null,
       el('div', { class: 'round-head' },
@@ -554,7 +632,8 @@
       el('label', { class: 'field-label', for: 'countryInput', text: t('search.label') }),
       el('div', { class: 'combo' }, searchIconSvg(), input, list),
       hint,
-      mapBlock(used, (iso) => pick(iso))
+      mapBlock(used, (iso) => pick(iso)),
+      el('p', { class: 'map-caption', text: t('map.caption') })
     ];
   }
 
@@ -627,14 +706,17 @@
     return [
       roundHeader(idx, false),
       el('p', { class: 'prompt', text: tx(round.prompt) }),
-      el('div', { class: 'card' },
-        el('p', {
-          class: 'result-line ' + (ans.valid ? 'ok' : 'bad'),
-          text: ans.valid ? t('reveal.valid', { name: countryName(ans.iso) }) : t('reveal.invalid', { name: countryName(ans.iso) })
-        }),
-        ans.valid ? el('span', { class: 'tier-chip tier-' + ans.tier, text: t('tier.' + ans.tier) }) : null,
-        el('ul', { class: 'points-list' }, pointRows),
-        idx > 0 ? el('p', { class: 'muted small', text: t('reveal.bonusHelp') }) : null),
+      el('div', { class: 'postage-stamp' },
+        el('div', { class: 'postage-inner' },
+          el('p', {
+            class: 'result-line ' + (ans.valid ? 'ok' : 'bad'),
+            text: (ans.valid ? '✓ ' : '✕ ') + (ans.valid
+              ? t('reveal.valid', { name: countryName(ans.iso) })
+              : t('reveal.invalid', { name: countryName(ans.iso) }))
+          }),
+          ans.valid ? el('span', { class: 'tier-chip tier-' + ans.tier, text: t('tier.' + ans.tier) }) : null,
+          el('ul', { class: 'points-list' }, pointRows),
+          idx > 0 ? el('p', { class: 'muted small', text: t('reveal.bonusHelp') }) : null)),
       el('h3', { text: t('reveal.allAnswers') }),
       el('div', null, groups),
       el('div', { class: 'note' }, el('h3', { text: t('reveal.fieldNote') }), el('p', { text: tx(round.fieldNote) })),
@@ -725,9 +807,13 @@
         type: 'button', class: 'btn option' + (iso === correctIso ? ' correct' : (iso === ans.iso ? ' wrong' : '')),
         disabled: true, text: countryName(iso)
       }))),
-      el('div', { class: 'card' },
-        el('p', { class: 'result-line ' + (ans.correct ? 'ok' : 'bad'), text: ans.correct ? t('quiz.correct') : t('quiz.wrong') }),
-        el('p', { text: t('quiz.correctAnswer', { name: countryName(correctIso) }) })),
+      el('div', { class: 'postage-stamp' },
+        el('div', { class: 'postage-inner' },
+          el('p', {
+            class: 'result-line ' + (ans.correct ? 'ok' : 'bad'),
+            text: (ans.correct ? '✓ ' : '✕ ') + (ans.correct ? t('quiz.correct') : t('quiz.wrong'))
+          }),
+          el('p', { text: t('quiz.correctAnswer', { name: countryName(correctIso) }) }))),
       el('div', { class: 'note' }, el('h3', { text: t('quiz.fact') }), el('p', { text: tx(series.quiz.fact) })),
       el('button', { type: 'button', class: 'btn btn-primary', id: 'btnNext', text: t('btn.next'), onclick: () => setScreen(renderFinal) })
     ];
@@ -781,11 +867,14 @@
       let label, chip = null;
       if (a.kind === 'quiz') {
         label = t('final.roundLine', { n: i + 1, cat: t('round.quiz') });
-        chip = el('span', { class: 'small', text: a.correct ? t('final.quizCorrect') : t('final.quizWrong') });
+        chip = el('span', {
+          class: 'small ' + (a.correct ? 'ok' : 'bad'),
+          text: (a.correct ? '✓ ' : '✕ ') + (a.correct ? t('final.quizCorrect') : t('final.quizWrong'))
+        });
       } else {
         label = t('final.roundLine', { n: i + 1, cat: t('cat.' + series.rarityRounds[i].category) });
         chip = a.valid ? el('span', { class: 'tier-chip tier-' + a.tier, text: t('tier.' + a.tier) })
-          : el('span', { class: 'small', text: t('final.invalid') });
+          : el('span', { class: 'small', text: '✕ ' + t('final.invalid') });
       }
       const pts = el('span', { class: 'detail-pts' },
         t('stats.km', { pts: a.pts }),
@@ -820,16 +909,23 @@
     const streakText = S.streak === 1 ? t('final.streakOne') : t('final.streak', { n: S.streak });
     return [
       el('h1', { tabindex: '-1', text: t('final.title', { n: seriesNumber }) }),
-      el('p', { class: 'muted', text: formatSeriesDate(todayDate) }),
+      el('p', { class: 'home-meta', text: formatSeriesDate(todayDate) }),
+      el('div', { class: 'airmail-bar', 'aria-hidden': 'true' }),
       el('div', { class: 'card center' },
-        el('p', { class: 'muted', text: t('final.total') }),
+        el('p', { class: 'muted small', text: t('final.total') }),
         el('p', { class: 'big-total', text: t('round.score', { score: st.score }) }),
         el('p', { class: 'squares', 'aria-hidden': 'true', text: st.answers.map(squareFor).join('') }),
-        el('p', { class: 'streak-pill', text: streakText }),
+        el('p', { class: 'streak-pill', text: streakText + ' · ' + todayDate }),
         el('p', { class: 'small ' + (st.saverUsed ? '' : 'muted'), text: st.saverUsed ? t('final.saverUsed') : t('final.saverInfo') })),
       el('div', { class: 'card' }, el('h2', { text: t('final.details') }), el('ul', { class: 'detail-list' }, details)),
       el('div', { class: 'card' }, el('div', { class: 'btn-row' }, buttons), preview),
-      countdownBlock(),
+      el('div', { class: 'card margin-note center' }, countdownBlock()),
+      el('div', { class: 'btn-row' },
+        el('button', {
+          type: 'button', class: 'btn',
+          text: t('final.home'),
+          onclick: () => setScreen(renderHome)
+        })),
       el('p', { class: 'muted small center', text: t('final.localNote') })
     ];
   }
@@ -851,7 +947,7 @@
         el('h2', { text: t('stats.legend') }),
         el('ul', { class: 'legend' }, TIERS.map((tier) => el('li', null,
           el('span', { class: 'tier-chip tier-' + tier, text: t('tier.' + tier) }),
-          el('span', { class: 'small', text: t('stats.km', { pts: TIER_PTS[tier] }) }))))),
+          el('span', { class: 'small detail-pts', text: t('stats.km', { pts: TIER_PTS[tier] }) }))))),
       el('button', {
         type: 'button', class: 'btn btn-primary', text: t('stats.back'),
         onclick: () => { if (back) setScreen(back); else route(); }

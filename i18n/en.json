@@ -100,5 +100,13 @@
   "share.line1": "{name} · Daily quiz #{n}",
   "share.line3": "{score} km · 🔥 {streak} days in a row",
   "share.line3one": "{score} km · 🔥 1 day in a row",
-  "share.line4": "Play today's series 👇"
+  "share.line4": "Play today's series 👇",
+  "app.credit": "A game by Confini Strani",
+  "home.plateCaption": "Plate I — The world and its borders",
+  "home.indexTitle": "Today's index",
+  "home.indexRound": "round {n}",
+  "home.doneStamp": "Stamped · {score} km",
+  "home.doneText": "Today's series is complete. Come back tomorrow for the next expedition.",
+  "home.viewSummary": "View summary",
+  "map.caption": "Robinson projection · drag or pinch to explore"
 }

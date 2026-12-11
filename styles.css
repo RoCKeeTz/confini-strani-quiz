@@ -1,97 +1,86 @@
-/* ---------- Tema principale (Atlante notturno) ---------- */
-:root {
-  --bg: #08111f;
-  --surface: #0f1c30;
-  --surface-2: #162740;
-  --border: #263c5a;
-  --border-strong: #395780;
-  --text: #edf2f7;
-  --muted: #9eb0c7;
-  --accent: #f5a623;
-  --accent-text: #08111f;
-  --accent-soft: #28241d;
-  --ok: #4ade80;
-  --warn: #facc15;
-  --bad: #ff7b72;
-  --sea: #060e1a;
-  --sea-grid: rgba(158, 176, 199, 0.065);
-  --land: #17273f;
-  --land-stroke: #8f6827;
-  --land-other: #101b2d;
-  --land-other-stroke: #22344f;
-  --shadow: 0 10px 26px rgba(2, 6, 14, 0.48);
-  /* 5 fasce di rarità: distinte tra loro e dall'accento */
-  --tier-comune: #8c9bb0;
-  --tier-non-comune: #34d399;
-  --tier-rara: #60a5fa;
-  --tier-rarissima: #b794f4;
-  --tier-enclave: #f472b6;
-  --radius: 12px;
-  --tap: 44px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color-scheme: dark;
-}
+/* =====================================================================
+   Passaporto Vintage Raffinato — RareBorders
+   Modalità chiara unica: carta avorio, inchiostro blu-nero, seppia,
+   timbri, francobolli perforati, striscia airmail e atlante Robinson.
+   Solo font di sistema e SVG inline / data URI.
+   ===================================================================== */
 
-/* ---------- Variante chiara (Carta nautica) ---------- */
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f2ece0;
-    --surface: #fcfaf4;
-    --surface-2: #e9e1cf;
-    --border: #cbbda4;
-    --border-strong: #a89678;
-    --text: #132033;
-    --muted: #47576e;
-    --accent: #a34707;
-    --accent-text: #ffffff;
-    --accent-soft: #f8ead4;
-    --ok: #166534;
-    --warn: #b45309;
-    --bad: #b91c1c;
-    --sea: #d4e3ec;
-    --sea-grid: rgba(19, 32, 51, 0.065);
-    --land: #ede4d0;
-    --land-stroke: #9b7438;
-    --land-other: #dfd6c1;
-    --land-other-stroke: #b9ab90;
-    --shadow: 0 8px 20px rgba(19, 32, 51, 0.14);
-    --tier-comune: #5c6878;
-    --tier-non-comune: #15803d;
-    --tier-rara: #1d4ed8;
-    --tier-rarissima: #6d28d9;
-    --tier-enclave: #be185d;
-    color-scheme: light;
-  }
+:root {
+  --paper: #f7ecd2;
+  --paper-deep: #efe0bd;
+  --card: #fbf4e2;
+  --ink: #1e2a3a;
+  --sepia: #6b543a;
+  --sepia-line: #9a8161;
+
+  /* accenti da passaporto */
+  --stamp-red: #b3402e;
+  --stamp-red-dark: #933223;
+  --airmail-blue: #2e5a88;
+  --gold: #c19a3d;
+  --gold-soft: #efe0b4;
+  --ok: #1f6642;
+  --ok-soft: #e2efe6;
+  --bad: #9e2424;
+  --bad-soft: #f7e1dc;
+
+  /* mappa Robinson */
+  --sea: #dce6ec;
+  --land: #f6ebd2;
+  --land-stroke: #856b4c;
+  --land-other: #e4d8bd;
+  --land-other-stroke: #b5a385;
+  --land-hover: #ebd18d;
+  --land-used: #cfc7b4;
+
+  /* 5 fasce: inchiostri da timbro, tutti >= 4.5:1 su --card */
+  --tier-comune: #525a65;
+  --tier-non-comune: #1f6642;
+  --tier-rara: #224f8f;
+  --tier-rarissima: #6b3a8c;
+  --tier-enclave: #9e1c40;
+
+  --radius: 6px;
+  --tap: 44px;
+  --shadow-hard: 2px 2px 0 rgba(30, 42, 58, 0.16);
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-
 [hidden] { display: none !important; }
-
 html, body { margin: 0; padding: 0; }
 
 body {
-  background: var(--bg);
-  color: var(--text);
+  font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* carta calda con grana sottilissima e leggera vignettatura */
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 244, 0.45), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   min-height: 100vh;
   -webkit-text-size-adjust: 100%;
 }
 
-/* ---------- Barra superiore ---------- */
+/* ---------------------------------------------------------------- barra superiore */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 15;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: 8px 12px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 6px 10px;
+  padding: 8px 12px;
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--ink);
 }
 
 .brand-wrap {
@@ -103,42 +92,51 @@ body {
 }
 
 .brand-mark {
-  color: var(--accent);
   flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  color: var(--stamp-red);
 }
 
 .brand {
   margin: 0;
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-weight: 700;
   font-size: 16px;
-  letter-spacing: 0.015em;
-  overflow-wrap: break-word;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .topbar-actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 8px;
   flex: 1 1 100%;
 }
 
 .lang-label {
-  font-size: 14px;
-  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sepia);
 }
 
 .lang-select {
   min-height: var(--tap);
   max-width: 100%;
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 600;
   padding: 0 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--sepia-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
 }
 
 @media (min-width: 560px) {
@@ -146,9 +144,9 @@ body {
   .topbar-actions { flex: 0 0 auto; }
 }
 
-/* ---------- Layout ---------- */
+/* ---------------------------------------------------------------- layout */
 main {
-  max-width: 660px;
+  max-width: 620px;
   margin: 0 auto;
   padding: 16px 12px 56px;
   outline: none;
@@ -160,23 +158,27 @@ h1, h2, h3 {
 }
 
 h1 {
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  margin: 8px 0 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 6.5vw, 32px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 8px 0 4px;
 }
 
 h2 {
+  font-family: var(--font-serif);
   font-size: 20px;
   font-weight: 700;
-  margin: 4px 0 8px;
+  margin: 4px 0 10px;
 }
 
 h3 {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  margin: 18px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--sepia);
+  margin: 20px 0 8px;
 }
 
 p {
@@ -184,19 +186,37 @@ p {
   overflow-wrap: break-word;
 }
 
-.muted { color: var(--muted); }
+.muted { color: var(--sepia); }
 .small { font-size: 14px; }
 .center { text-align: center; }
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
+  position: relative;
   margin: 14px 0;
+  padding: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
 }
 
-/* ---------- Pulsanti e focus ---------- */
+/* striscia airmail sottile (solo home e finale) */
+.airmail-bar {
+  height: 5px;
+  margin: 14px 0;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--stamp-red) 0 10px,
+    var(--card) 10px 15px,
+    var(--airmail-blue) 15px 25px,
+    var(--card) 25px 30px
+  );
+  border-top: 1px solid rgba(30, 42, 58, 0.2);
+  border-bottom: 1px solid rgba(30, 42, 58, 0.2);
+}
+
+/* ---------------------------------------------------------------- pulsanti */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -205,272 +225,496 @@ p {
   min-height: var(--tap);
   min-width: var(--tap);
   padding: 10px 16px;
-  border-radius: 10px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-2);
-  color: var(--text);
   font: inherit;
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
   text-align: center;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, filter 150ms ease;
+  transition: background-color 140ms ease, transform 90ms ease, box-shadow 90ms ease;
 }
 
-.btn:hover { border-color: var(--accent); }
+.btn:hover { background: var(--paper-deep); }
+.btn:active:not([disabled]) { transform: translate(1px, 1px); box-shadow: 1px 1px 0 rgba(30, 42, 58, 0.16); }
 
 .btn:focus-visible,
 .lang-select:focus-visible,
+.region-pill:focus-visible,
 input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--accent);
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--airmail-blue);
   outline-offset: 2px;
 }
 
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-text);
   width: 100%;
-  min-height: 48px;
+  min-height: 50px;
   font-size: 17px;
   font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--card);
+  background: var(--stamp-red);
+  border-color: var(--ink);
 }
 
-.btn-primary:hover { filter: brightness(1.06); }
+.btn-primary:hover { background: var(--stamp-red-dark); }
 
 .btn-ghost {
   background: transparent;
-  border-color: var(--border);
+  border-color: var(--sepia-line);
+  box-shadow: none;
+  padding: 6px 12px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-.btn-row {
+.btn-ghost:hover { background: var(--paper-deep); border-color: var(--ink); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.btn-row .btn { flex: 1 1 140px; width: auto; }
+.btn[disabled] { cursor: default; }
+
+/* ---------------------------------------------------------------- home (copertina passaporto/atlante) */
+.passport-cover {
+  padding: 18px 16px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 3px 3px 0 rgba(30, 42, 58, 0.18);
+}
+
+.passport-head {
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
-  margin-top: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--sepia-line);
 }
 
-.btn-row .btn {
-  flex: 1 1 140px;
-  width: auto;
-}
+.passport-title { margin: 0; }
+.passport-sub { margin: 4px 0 0; font-size: 14px; color: var(--sepia); }
 
-.btn[disabled] {
-  cursor: default;
-  opacity: 1;
-}
-
-/* ---------- Home ---------- */
 .home-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
-  color: var(--muted);
-  font-size: 14px;
+  gap: 4px 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sepia);
 }
 
 .streak-pill {
   display: inline-flex;
   align-items: center;
-  max-width: 100%;
-  background: var(--accent-soft);
-  color: var(--text);
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 14px;
+  gap: 6px;
+  margin: 6px 0 2px;
+  padding: 5px 12px;
+  font-size: 12px;
   font-weight: 700;
-  margin: 10px 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--stamp-red);
+  background: rgba(179, 64, 46, 0.06);
+  border: 2px double var(--stamp-red);
+  border-radius: 4px;
+  transform: rotate(-2deg);
 }
 
-/* ---------- Intestazione round ---------- */
+.atlas-plate {
+  margin: 14px 0;
+  padding: 10px;
+  background: var(--paper);
+  border: 1.5px solid var(--sepia-line);
+  border-radius: 4px;
+}
+
+.atlas-frame {
+  border: 1px solid var(--sepia-line);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.atlas-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.atlas-frame .sphere { fill: var(--sea); stroke: var(--sepia); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.atlas-frame .graticule { fill: none; stroke: var(--sepia); stroke-opacity: 0.22; stroke-width: 0.5; vector-effect: non-scaling-stroke; }
+.atlas-frame .land { fill: var(--land-other); stroke: var(--land-other-stroke); stroke-width: 0.55; vector-effect: non-scaling-stroke; }
+.atlas-frame .country { fill: var(--land); stroke: var(--land-stroke); stroke-width: 0.7; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+.atlas-caption {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--sepia);
+}
+
+.home-cta { margin: 14px 0 6px; }
+.home-cta .btn-primary {
+  background: var(--gold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.home-cta .btn-primary:hover { background: #b48d32; }
+
+.home-done {
+  margin: 14px 0 6px;
+  padding: 14px;
+  background: var(--paper);
+  border: 1.5px dashed var(--sepia-line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.done-stamp {
+  display: inline-block;
+  margin: 2px 0 8px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ok);
+  border: 2.5px double var(--ok);
+  border-radius: 4px;
+  transform: rotate(-1.5deg);
+}
+
+.home-how {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--sepia);
+}
+
+/* indice d'atlante con puntini di riempimento */
+.home-index {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--sepia-line);
+}
+
+.home-index-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--sepia);
+}
+
+.index-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 4px 0;
+  font-size: 15px;
+}
+
+.index-cat {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.index-num {
+  font-family: var(--font-serif);
+  color: var(--sepia);
+  margin-right: 4px;
+}
+
+.index-dots {
+  flex: 1 1 16px;
+  border-bottom: 1.5px dotted var(--sepia-line);
+  margin: 0 6px;
+  transform: translateY(-3px);
+}
+
+.index-round {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sepia);
+  white-space: nowrap;
+}
+
+.passport-footer {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid var(--sepia-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: var(--sepia);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--airmail-blue);
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- intestazione round */
 .round-head {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px 12px;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1.5px solid var(--sepia-line);
 }
 
 .round-num {
   margin: 0;
-  font-size: 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
-  color: var(--muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.09em;
+  color: var(--sepia);
 }
 
 .score-badge {
-  font-size: 18px;
-  font-weight: 800;
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--text);
+  color: var(--ink);
+  background: var(--paper-deep);
+  border: 1.5px solid var(--sepia-line);
+  border-radius: 4px;
 }
 
+/* rotta aerea tratteggiata a 5 tappe */
 .round-progress {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   flex: 1 1 100%;
+  margin-top: 4px;
+  padding: 2px 4px;
+}
+
+.round-progress::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 50%;
+  border-top: 2px dashed var(--sepia-line);
+  z-index: 0;
 }
 
 .round-pip {
-  height: 5px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  transition: background-color 150ms ease, border-color 150ms ease;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--sepia);
+  background: var(--paper);
+  border: 1.5px solid var(--sepia-line);
+  border-radius: 50%;
 }
 
 .round-pip.active {
-  background: var(--accent);
-  border-color: var(--accent);
+  color: var(--card);
+  background: var(--stamp-red);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--paper);
 }
 
 .round-pip.pip-green {
+  color: var(--card);
   background: var(--ok);
-  border-color: var(--ok);
+  border-color: var(--ink);
 }
 
 .round-pip.pip-yellow {
-  background: var(--warn);
-  border-color: var(--warn);
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--ink);
 }
 
 .round-pip.pip-miss {
-  background: var(--muted);
-  border-color: var(--muted);
-  opacity: 0.65;
+  color: var(--ink);
+  background: var(--paper-deep);
+  border-color: var(--sepia);
 }
 
+/* etichetta da bagaglio */
 .cat-badge {
-  display: inline-block;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12px;
+  margin-left: 10px;
+  padding: 5px 12px 5px 24px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  border-radius: 6px;
-  padding: 3px 8px;
-  margin-top: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: var(--gold-soft);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px 8px 8px 3px;
+  box-shadow: var(--shadow-hard);
+}
+
+.cat-badge::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.cat-badge::after {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: 50%;
+  width: 12px;
+  height: 1.5px;
+  background: var(--sepia);
 }
 
 .prompt {
-  font-size: 22px;
-  font-weight: 800;
+  margin: 12px 0 4px;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 700;
   line-height: 1.25;
-  letter-spacing: -0.01em;
-  margin: 10px 0 6px;
 }
 
-/* ---------- Ricerca con autocompletamento ---------- */
+/* ---------------------------------------------------------------- ricerca */
 .field-label {
   display: block;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--muted);
   margin: 14px 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sepia);
 }
 
 .combo { position: relative; }
-
-.combo input {
-  width: 100%;
-  min-height: 48px;
-  font: inherit;
-  font-size: 17px;
-  padding: 10px 14px 10px 42px;
-  border: 2px solid var(--border-strong);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--text);
-  transition: border-color 150ms ease;
-}
-
-.combo input::placeholder { color: var(--muted); }
-.combo input:focus { border-color: var(--accent); }
 
 .combo-icon {
   position: absolute;
   left: 13px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--muted);
+  color: var(--sepia);
   pointer-events: none;
 }
 
+.combo input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px 10px 40px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+}
+
+.combo input::placeholder { color: var(--sepia); font-weight: 400; }
+
 .suggestions {
   position: absolute;
+  z-index: 12;
   left: 0;
   right: 0;
-  top: calc(100% + 4px);
-  z-index: 12;
-  list-style: none;
+  top: calc(100% + 6px);
+  max-height: 270px;
+  overflow-y: auto;
   margin: 0;
   padding: 4px;
-  border: 1px solid var(--border-strong);
-  border-radius: 10px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  max-height: 260px;
-  overflow-y: auto;
+  list-style: none;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 3px 4px 0 rgba(30, 42, 58, 0.22);
 }
 
 .suggestions li {
-  min-height: var(--tap);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-height: var(--tap);
   padding: 8px 12px;
-  border-radius: 8px;
+  font-weight: 600;
+  border-radius: 4px;
   cursor: pointer;
-  transition: background-color 120ms ease;
 }
 
 .suggestions li[aria-selected="true"],
 .suggestions li:hover {
-  background: var(--accent-soft);
-  box-shadow: inset 3px 0 0 var(--accent);
+  background: var(--gold-soft);
+  box-shadow: inset 3px 0 0 var(--stamp-red);
 }
 
-.suggestions li.used {
-  color: var(--muted);
-  text-decoration: line-through;
-}
+.suggestions li.used { color: var(--sepia); text-decoration: line-through; }
+.suggestions .alt { font-size: 13px; font-weight: 400; color: var(--sepia); }
+.suggestions .empty { cursor: default; color: var(--sepia); }
 
-.suggestions .alt {
-  font-size: 13px;
-  color: var(--muted);
-}
+.hint { min-height: 1.4em; margin: 6px 0 0; font-size: 14px; color: var(--sepia); }
 
-.suggestions .empty {
-  cursor: default;
-  color: var(--muted);
-}
-
-.hint {
-  font-size: 14px;
-  color: var(--muted);
-  min-height: 1.4em;
-  margin: 6px 0;
-}
-
-/* ---------- Mappa cartografica Equal Earth ---------- */
-.map-block { margin-top: 10px; }
+/* ---------------------------------------------------------------- mappa Robinson da atlante */
+.map-block { margin-top: 8px; }
 
 .map-regions {
   display: flex;
   gap: 6px;
+  margin: 0 -12px 8px;
+  padding: 2px 12px 6px;
   overflow-x: auto;
-  padding: 2px 2px 8px;
   scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
 
 .map-regions::-webkit-scrollbar { display: none; }
@@ -478,61 +722,71 @@ select:focus-visible {
 .region-pill {
   flex: 0 0 auto;
   min-height: var(--tap);
+  min-width: var(--tap);
   padding: 8px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--text);
   font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--sepia-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
 
-.region-pill:hover { border-color: var(--accent); }
+.region-pill:hover { border-color: var(--ink); }
 
 .region-pill[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-text);
-  font-weight: 700;
-}
-
-.region-pill:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
+  color: var(--card);
+  background: var(--airmail-blue);
+  border-color: var(--ink);
 }
 
 .map-frame {
   position: relative;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
+  height: clamp(270px, 45vh, 420px);
   overflow: hidden;
-  background-color: var(--sea);
-  background-image:
-    linear-gradient(to right, var(--sea-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--sea-grid) 1px, transparent 1px);
-  background-size: 48px 48px;
-  height: clamp(270px, 44vh, 360px);
+  /* fuori dal contorno Robinson solo carta */
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
 }
 
 .map-frame svg {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   touch-action: none;
-  cursor: grab;
   user-select: none;
+  cursor: grab;
 }
 
 .map-frame svg:active { cursor: grabbing; }
 
+.map-frame .sphere {
+  fill: var(--sea);
+  stroke: var(--sepia);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-frame .graticule {
+  fill: none;
+  stroke: var(--sepia);
+  stroke-opacity: 0.22;
+  stroke-width: 0.55;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
 .map-frame #land-other .land {
   fill: var(--land-other);
   stroke: var(--land-other-stroke);
-  stroke-width: 0.7;
+  stroke-width: 0.6;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
@@ -540,395 +794,355 @@ select:focus-visible {
 .map-frame #countries .country {
   fill: var(--land);
   stroke: var(--land-stroke);
-  stroke-width: 0.9;
+  stroke-width: 0.85;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
-  transition: fill 140ms ease, opacity 140ms ease;
+  transition: fill 120ms ease;
 }
 
 @media (hover: hover) {
-  .map-frame #countries .country:not(.used):not(.selected):hover {
-    fill: color-mix(in srgb, var(--accent) 24%, var(--land));
-  }
+  .map-frame #countries .country:not(.used):not(.selected):hover { fill: var(--land-hover); }
 }
 
 .map-frame #countries .country.used {
-  fill: var(--land-other);
-  stroke: var(--land-other-stroke);
-  opacity: 0.55;
+  fill: var(--land-used);
+  stroke: var(--sepia-line);
+  stroke-dasharray: 3 2;
+  opacity: 0.68;
+  cursor: not-allowed;
 }
 
 .map-frame #countries .country.selected {
-  fill: color-mix(in srgb, var(--accent) 44%, var(--land));
-  stroke: var(--accent);
-  stroke-width: 2.2;
+  fill: var(--stamp-red);
+  stroke: var(--ink);
+  stroke-width: 2;
 }
 
-/* Bersaglio >= 44px trasparente su #markers; segnaposto visivo su #marker-pins */
-.map-frame #markers .marker {
-  fill: transparent;
-  stroke: none;
-  cursor: pointer;
-  pointer-events: all;
-}
-
+.map-frame #markers .marker { fill: transparent; stroke: none; cursor: pointer; }
 .map-frame #marker-pins { pointer-events: none; }
 
 .map-frame #marker-pins .marker-pin {
-  fill: var(--accent);
-  stroke: var(--bg);
-  stroke-width: 1.5;
+  fill: var(--card);
+  stroke: var(--stamp-red);
+  stroke-width: 2;
   vector-effect: non-scaling-stroke;
-  transition: fill 140ms ease, opacity 140ms ease;
 }
 
 .map-frame #marker-pins .marker-pin.used {
-  fill: var(--muted);
-  stroke: var(--bg);
-  opacity: 0.42;
+  fill: var(--land-used);
+  stroke: var(--sepia-line);
+  opacity: 0.65;
 }
 
 .map-frame #marker-pins .marker-pin.selected {
-  fill: #ffffff;
-  stroke: var(--accent);
-  stroke-width: 3;
+  fill: var(--stamp-red);
+  stroke: var(--ink);
+  stroke-width: 2.6;
 }
 
 .map-zoom {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  right: 8px;
+  bottom: 8px;
   display: flex;
-  gap: 8px;
-  z-index: 4;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .map-zoom .btn {
   width: var(--tap);
-  height: var(--tap);
   padding: 0;
   font-size: 20px;
   font-weight: 700;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  box-shadow: var(--shadow);
+  background: var(--card);
+}
+
+.map-caption {
+  margin: 6px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sepia);
+  text-align: center;
 }
 
 .map-pick {
   display: flex;
-  gap: 8px;
-  align-items: center;
   flex-wrap: wrap;
-  margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--accent);
-  background: var(--accent-soft);
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
 }
 
-.map-pick strong { flex: 1 1 100%; }
+.map-pick strong { flex: 1 1 100%; font-family: var(--font-serif); font-size: 17px; }
 .map-pick .btn { flex: 1 1 120px; }
+.map-pick .btn-primary { width: auto; min-height: 46px; font-size: 15px; }
 .map-pick .map-choices { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; }
 .map-pick .map-choices .btn { flex: 1 1 120px; }
 
-/* ---------- Quiz finale (Round 5) ---------- */
-.options {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-@media (min-width: 480px) {
-  .options { grid-template-columns: 1fr 1fr; }
-}
+/* ---------------------------------------------------------------- domanda finale */
+.options { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+@media (min-width: 480px) { .options { grid-template-columns: 1fr 1fr; } }
 
 .option {
+  justify-content: space-between;
   width: 100%;
   min-height: 52px;
   padding: 12px 14px;
   font-size: 16px;
-  justify-content: space-between;
   text-align: left;
-  background: var(--surface);
-  overflow-wrap: break-word;
+  background: var(--card);
 }
 
-.option.correct {
-  border: 2px solid var(--ok);
-  background: color-mix(in srgb, var(--ok) 15%, var(--surface));
+.option.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ink); }
+.option.correct::after { content: "✓"; font-size: 18px; font-weight: 800; color: var(--ok); flex-shrink: 0; }
+.option.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--ink); }
+.option.wrong::after { content: "✕"; font-size: 18px; font-weight: 800; color: var(--bad); flex-shrink: 0; }
+
+/* ---------------------------------------------------------------- rivelazione (francobollo + scheda archivio) */
+.postage-stamp {
+  margin: 14px 0;
+  padding: 10px;
+  background-color: var(--paper-deep);
+  background-image:
+    radial-gradient(circle at 8px 0, var(--paper) 4px, transparent 4.5px),
+    radial-gradient(circle at 8px 100%, var(--paper) 4px, transparent 4.5px),
+    radial-gradient(circle at 0 8px, var(--paper) 4px, transparent 4.5px),
+    radial-gradient(circle at 100% 8px, var(--paper) 4px, transparent 4.5px);
+  background-size: 16px 10px, 16px 10px, 10px 16px, 10px 16px;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+  filter: drop-shadow(2px 2px 0 rgba(30, 42, 58, 0.16));
 }
 
-.option.correct::after {
-  content: "✓";
-  color: var(--ok);
-  font-weight: 800;
-  flex-shrink: 0;
+.postage-inner {
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--sepia-line);
 }
 
-.option.wrong {
-  border: 2px solid var(--bad);
-  background: color-mix(in srgb, var(--bad) 15%, var(--surface));
-}
-
-.option.wrong::after {
-  content: "✕";
-  color: var(--bad);
-  font-weight: 800;
-  flex-shrink: 0;
-}
-
-/* ---------- Rivelazione e 5 fasce di rarità ---------- */
 .result-line {
-  font-size: 19px;
-  font-weight: 800;
   margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .result-line.ok { color: var(--ok); }
 .result-line.bad { color: var(--bad); }
 
-.points-list {
-  list-style: none;
-  padding: 0;
-  margin: 10px 0 4px;
-}
-
-.points-list li {
-  padding: 3px 0;
-  font-variant-numeric: tabular-nums;
-}
-
+.points-list { margin: 12px 0 4px; padding: 0; list-style: none; }
+.points-list li { padding: 3px 0; font-variant-numeric: tabular-nums; }
 .points-list .total {
-  font-weight: 800;
-  border-top: 1px solid var(--border);
-  margin-top: 6px;
+  margin-top: 8px;
   padding-top: 8px;
-}
-
-.tier-group { margin: 12px 0; }
-
-.tier-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
   font-weight: 700;
+  border-top: 1.5px dashed var(--sepia-line);
 }
 
-.tier-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 700;
-  font-size: 14px;
-}
-
-.tier-chip::before {
-  content: "";
-  width: 13px;
-  height: 13px;
-  border-radius: 3px;
-  background: var(--tier-color, var(--muted));
-  flex: 0 0 13px;
-}
-
+/* 5 timbri delle fasce con simbolo distinto */
 .tier-comune { --tier-color: var(--tier-comune); }
 .tier-non-comune { --tier-color: var(--tier-non-comune); }
 .tier-rara { --tier-color: var(--tier-rara); }
 .tier-rarissima { --tier-color: var(--tier-rarissima); }
 .tier-enclave { --tier-color: var(--tier-enclave); }
 
-.tier-chip.tier-enclave { color: var(--text); }
-
-.tier-chip.tier-enclave::before {
-  border-radius: 2px;
-  transform: rotate(45deg) scale(0.86);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--tier-enclave) 55%, transparent);
-}
-
-.tier-chip.tier-enclave::after {
-  content: "✦";
-  color: var(--tier-enclave);
-  font-size: 13px;
-  line-height: 1;
-}
-
-.tier-names {
-  display: flex;
-  flex-wrap: wrap;
+.tier-chip {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
-  margin: 7px 0 0;
-  padding: 0;
-  list-style: none;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tier-color, var(--sepia));
+  border: 2px double var(--tier-color, var(--sepia));
+  border-radius: 4px;
+  transform: rotate(-1.5deg);
+  opacity: 0.92;
 }
+
+.tier-chip.tier-comune { border-style: solid; }
+.tier-chip.tier-comune::before { content: "○"; }
+.tier-chip.tier-non-comune { border-style: dashed; }
+.tier-chip.tier-non-comune::before { content: "◇"; }
+.tier-chip.tier-rara::before { content: "△"; }
+.tier-chip.tier-rarissima::before { content: "✦"; }
+.tier-chip.tier-enclave { border-width: 3px; }
+.tier-chip.tier-enclave::before { content: "★"; }
+
+.tier-group { margin: 14px 0; }
+.tier-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+.tier-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
 
 .tier-names li {
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--tier-color, var(--muted));
-  border-radius: 8px;
-  padding: 4px 9px;
+  padding: 4px 10px;
   font-size: 14px;
-  background: var(--surface);
-}
-
-.tier-group.tier-enclave .tier-names li {
-  border-color: color-mix(in srgb, var(--tier-enclave) 40%, var(--border));
-  border-left-color: var(--tier-enclave);
+  font-weight: 600;
+  background: var(--card);
+  border: 1.5px solid var(--sepia-line);
+  border-left: 5px solid var(--tier-color, var(--sepia));
+  border-radius: 4px;
 }
 
 .tier-names li.mine {
-  border-color: var(--accent);
-  border-left-width: 4px;
-  border-left-color: var(--tier-color, var(--accent));
-  background: var(--accent-soft);
-  font-weight: 800;
+  background: var(--gold-soft);
+  border-color: var(--ink);
+  border-left: 5px solid var(--stamp-red);
+  font-weight: 700;
 }
 
+.tier-names li.mine::before {
+  content: "→ ";
+  color: var(--stamp-red);
+}
+
+/* scheda d'archivio per nota di campo */
 .note {
-  border-left: 4px solid var(--accent);
-  background: var(--surface-2);
-  border-radius: 0 10px 10px 0;
-  padding: 12px 14px;
-  margin: 14px 0;
+  margin: 16px 0;
+  padding: 14px 16px;
+  background-color: var(--card);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 23px,
+    rgba(46, 90, 136, 0.11) 23px 24px
+  );
+  border: 1.5px solid var(--ink);
+  border-top: 4px solid var(--stamp-red);
+  border-radius: 4px;
+  box-shadow: var(--shadow-hard);
 }
 
 .note h3 {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
+  color: var(--stamp-red);
 }
 
 .note p { margin: 0; }
 
-/* ---------- Schermata finale ---------- */
+/* ---------------------------------------------------------------- schermata finale */
 .big-total {
-  font-size: clamp(32px, 9vw, 42px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
   margin: 6px 0;
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 10vw, 46px);
+  font-weight: 700;
+  line-height: 1.05;
   font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
-.squares {
-  font-size: 28px;
-  letter-spacing: 5px;
-  margin: 6px 0 10px;
-}
+.squares { margin: 8px 0 12px; font-size: 28px; letter-spacing: 5px; }
 
-.detail-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
+.detail-list { margin: 0; padding: 0; list-style: none; }
 
 .detail-list li {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 8px 12px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
+  border-bottom: 1px dashed var(--sepia-line);
 }
 
-.detail-list li > span:first-child { min-width: 0; }
 .detail-list li:last-child { border-bottom: 0; }
-
-.detail-pts {
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
+.detail-list li > span:first-child { min-width: 0; }
+.detail-list .tier-chip { margin-top: 4px; }
+.detail-pts { font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .share-preview {
+  margin: 12px 0 0;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-family: inherit;
-  font-size: 14px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px;
-  margin: 12px 0 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px dashed var(--sepia-line);
+  border-radius: 4px;
   user-select: all;
 }
 
-.countdown {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-  margin: 4px 0 0;
+.margin-note {
+  border-style: dashed;
+  border-color: var(--sepia-line);
+  background: var(--paper);
+  box-shadow: none;
 }
 
-/* ---------- Statistiche ---------- */
-.stats-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+.countdown {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--stamp-red);
 }
+
+/* ---------------------------------------------------------------- statistiche */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .stat {
   min-width: 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   padding: 12px;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
 }
 
 .stat .val {
-  font-size: 24px;
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
-.stat .lbl {
-  font-size: 13px;
-  color: var(--muted);
-  overflow-wrap: break-word;
-}
+.stat .lbl { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sepia); overflow-wrap: break-word; }
 
-.legend {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
+.legend { margin: 0; padding: 0; list-style: none; }
 
 .legend li {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
   flex-wrap: wrap;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border);
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--sepia-line);
 }
 
 .legend li:last-child { border-bottom: 0; }
 
-/* ---------- Toast ---------- */
+/* ---------------------------------------------------------------- toast */
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--accent);
-  box-shadow: var(--shadow);
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 14px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
   max-width: calc(100% - 24px);
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
   text-align: center;
-  z-index: 25;
+  color: var(--card);
+  background: var(--ink);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  transform: translateX(-50%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 150ms ease;
@@ -946,8 +1160,6 @@ select:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition: none !important;
-    animation: none !important;
-  }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .btn:active:not([disabled]) { transform: none; }
 }

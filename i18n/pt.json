@@ -100,5 +100,13 @@
   "share.line1": "{name} · Quiz do dia nº {n}",
   "share.line3": "{score} km · 🔥 {streak} dias seguidos",
   "share.line3one": "{score} km · 🔥 1 dia seguido",
-  "share.line4": "Jogue a série de hoje 👇"
+  "share.line4": "Jogue a série de hoje 👇",
+  "app.credit": "Um jogo de Confini Strani",
+  "home.plateCaption": "Prancha I — O mundo e as suas fronteiras",
+  "home.indexTitle": "Índice da série",
+  "home.indexRound": "rodada {n}",
+  "home.doneStamp": "Carimbado · {score} km",
+  "home.doneText": "A série de hoje foi concluída. Volte amanhã para a próxima expedição.",
+  "home.viewSummary": "Ver resumo",
+  "map.caption": "Projeção de Robinson · arraste ou faça pinça para explorar"
 }
