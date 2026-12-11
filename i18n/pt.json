@@ -39,6 +39,7 @@
   "map.zoomOut": "Afastar",
   "map.world": "Mundo",
   "map.selected": "Você escolheu: {name}",
+  "map.which": "Qual país você quis dizer?",
   "map.confirm": "Confirmar",
   "map.cancel": "Cancelar",
   "cont.EU": "Europa",

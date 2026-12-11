@@ -12,7 +12,14 @@
 </head>
 <body>
   <header class="topbar">
-    <p class="brand" id="brand"></p>
+    <div class="brand-wrap">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M12 2.5v19M2.5 12h19" stroke="currentColor" stroke-width="1.1" opacity="0.45"/>
+        <polygon points="12,5.5 14.3,12 12,18.5 9.7,12" fill="currentColor"/>
+      </svg>
+      <p class="brand" id="brand"></p>
+    </div>
     <div class="topbar-actions">
       <button type="button" class="btn btn-ghost" id="btnStats" hidden></button>
       <label class="lang-label" for="langSelect" id="langLabel"></label>

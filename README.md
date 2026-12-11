@@ -357,7 +357,8 @@ Il nome non è scritto in nessun altro file. Lasciando `SHARE_URL` vuoto il test
 /data/days.json       tutte le serie, una per data
 /data/countries.json  194 paesi: iso2, continente, nomi nelle 6 lingue (+ alias accettati, coordinate per la mappa)
 /i18n/it.json …/pt.json  testi dell'interfaccia (stesse chiavi in tutti i file; chiave mancante → inglese)
-/assets/world.svg     mappa del mondo semplificata: sagome dei continenti + un punto cliccabile per paese
+/assets/world.svg     mappa del mondo in proiezione Equal Earth (Confini da Natural Earth, pubblico dominio)
+/tools/gen_worldmap.py script che rigenera world.svg da Natural Earth 1:50m (non serve al sito)
 /README.md
 ```
 
