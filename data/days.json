@@ -1654,12 +1654,12 @@
       {
         "category": "fiumi-montagne",
         "prompt": {
-          "it": "Nomina un paese attraversato dal Nilo o da uno dei suoi due rami principali (Nilo Bianco e Nilo Azzurro)",
-          "en": "Name a country crossed by the Nile or one of its two main branches (the White Nile and the Blue Nile)",
-          "es": "Nombra un país atravesado por el Nilo o por uno de sus dos brazos principales (Nilo Blanco y Nilo Azul)",
-          "de": "Nenne ein Land, durch das der Nil oder einer seiner beiden Hauptarme (Weißer und Blauer Nil) fließt",
-          "fr": "Citez un pays traversé par le Nil ou par l'une de ses deux branches principales (Nil Blanc et Nil Bleu)",
-          "pt": "Diga um país atravessado pelo Nilo ou por um de seus dois braços principais (Nilo Branco e Nilo Azul)"
+          "it": "Nomina un paese attraversato dal corso principale del Nilo o da uno dei suoi due rami principali (Nilo Bianco e Nilo Azzurro)",
+          "en": "Name a country crossed by the main course of the Nile or one of its two main branches (the White Nile and the Blue Nile)",
+          "es": "Nombra un país atravesado por el curso principal del Nilo o por uno de sus dos brazos principales (Nilo Blanco y Nilo Azul)",
+          "de": "Nenne ein Land, durch das der Hauptlauf des Nils oder einer seiner beiden Hauptarme (Weißer und Blauer Nil) fließt",
+          "fr": "Citez un pays traversé par le cours principal du Nil ou par l'une de ses deux branches principales (Nil Blanc et Nil Bleu)",
+          "pt": "Diga um país atravessado pelo curso principal do Nilo ou por um de seus dois braços principais (Nilo Branco e Nilo Azul)"
         },
         "fieldNote": {
           "it": "Il Nilo Azzurro nasce dal lago Tana, in Etiopia, e porta la maggior parte dell'acqua che arriva in Egitto.",
@@ -4021,12 +4021,12 @@
       {
         "category": "capitali-citta",
         "prompt": {
-          "it": "Nomina un paese che ha ospitato un'Esposizione Universale (World Expo) dal 2000 a oggi",
-          "en": "Name a country that has hosted a World Expo since 2000",
-          "es": "Nombra un país que haya acogido una Exposición Universal (World Expo) desde el año 2000",
-          "de": "Nenne ein Land, das seit 2000 eine Weltausstellung (World Expo) ausgerichtet hat",
-          "fr": "Citez un pays qui a accueilli une Exposition universelle (World Expo) depuis 2000",
-          "pt": "Diga um país que sediou uma Exposição Universal (World Expo) desde 2000"
+          "it": "Nomina un paese che ha ospitato un'Expo riconosciuta dal BIE (universale o specializzata) dal 2000 a oggi",
+          "en": "Name a country that has hosted a BIE-recognised Expo (World or Specialised) since 2000",
+          "es": "Nombra un país que haya acogido una Expo reconocida por el BIE (universal o especializada) desde el año 2000",
+          "de": "Nenne ein Land, das seit 2000 eine vom BIE anerkannte Expo (Welt- oder Fachausstellung) ausgerichtet hat",
+          "fr": "Citez un pays qui a accueilli une Expo reconnue par le BIE (universelle ou spécialisée) depuis 2000",
+          "pt": "Diga um país que sediou uma Expo reconhecida pelo BIE (universal ou especializada) desde 2000"
         },
         "fieldNote": {
           "it": "L'Expo 2020 di Dubai si tenne tra il 2021 e il 2022 per via della pandemia, ma conservò il nome originale.",
@@ -4056,6 +4056,18 @@
           {
             "iso2": "DE",
             "tier": "rara"
+          },
+          {
+            "iso2": "ES",
+            "tier": "rara"
+          },
+          {
+            "iso2": "KR",
+            "tier": "rarissima"
+          },
+          {
+            "iso2": "KZ",
+            "tier": "enclave"
           }
         ]
       },
@@ -4966,12 +4978,12 @@
       {
         "category": "fiumi-montagne",
         "prompt": {
-          "it": "Nomina un paese attraversato o lambito dal fiume Niger",
-          "en": "Name a country the Niger River flows through or along",
-          "es": "Nombra un país por el que pase o al que bordee el río Níger",
-          "de": "Nenne ein Land, durch das oder an dem entlang der Niger fließt",
-          "fr": "Citez un pays traversé ou longé par le fleuve Niger",
-          "pt": "Diga um país atravessado ou banhado pelo rio Níger"
+          "it": "Nomina un paese attraversato o lambito dal corso principale del fiume Niger",
+          "en": "Name a country the main course of the Niger River flows through or along",
+          "es": "Nombra un país por el que pase o al que bordee el curso principal del río Níger",
+          "de": "Nenne ein Land, durch das oder an dem entlang der Hauptlauf des Nigers fließt",
+          "fr": "Citez un pays traversé ou longé par le cours principal du fleuve Niger",
+          "pt": "Diga um país atravessado ou banhado pelo curso principal do rio Níger"
         },
         "fieldNote": {
           "it": "Il Niger nasce a poche centinaia di km dall'Atlantico ma si dirige verso il Sahara, poi curva a sud con un grande arco prima di arrivare al mare.",
@@ -6211,6 +6223,10 @@
           {
             "iso2": "HN",
             "tier": "enclave"
+          },
+          {
+            "iso2": "BO",
+            "tier": "rara"
           }
         ]
       }
@@ -6284,12 +6300,12 @@
       {
         "category": "numeri",
         "prompt": {
-          "it": "Nomina un paese europeo con una vetta di oltre 4.000 metri",
-          "en": "Name a European country with a peak higher than 4,000 m",
-          "es": "Nombra un país europeo con una cumbre de más de 4.000 metros",
-          "de": "Nenne ein europäisches Land mit einem Gipfel über 4.000 Metern",
-          "fr": "Citez un pays européen qui possède un sommet de plus de 4 000 m",
-          "pt": "Diga um país europeu com um pico de mais de 4.000 metros"
+          "it": "Nomina un paese con una vetta sopra i 4.000 metri nelle Alpi o nel Caucaso",
+          "en": "Name a country with a peak above 4,000 m in the Alps or the Caucasus",
+          "es": "Nombra un país con una cumbre de más de 4.000 metros en los Alpes o en el Cáucaso",
+          "de": "Nenne ein Land mit einem Gipfel über 4.000 Metern in den Alpen oder im Kaukasus",
+          "fr": "Citez un pays qui possède un sommet de plus de 4 000 m dans les Alpes ou dans le Caucase",
+          "pt": "Diga um país com um pico de mais de 4.000 metros nos Alpes ou no Cáucaso"
         },
         "fieldNote": {
           "it": "La cima del Monte Bianco è contesa: Francia e Italia non sono d'accordo su dove passi esattamente il confine.",
@@ -6314,6 +6330,14 @@
           },
           {
             "iso2": "RU",
+            "tier": "enclave"
+          },
+          {
+            "iso2": "GE",
+            "tier": "rarissima"
+          },
+          {
+            "iso2": "AZ",
             "tier": "enclave"
           }
         ]
