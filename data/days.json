@@ -43,27 +43,27 @@
           },
           {
             "iso2": "LU",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "AD",
-            "tier": "farflung"
+            "tier": "enclave"
           },
           {
             "iso2": "MC",
-            "tier": "farflung"
+            "tier": "enclave"
           },
           {
             "iso2": "BR",
-            "tier": "farflung"
+            "tier": "enclave"
           },
           {
             "iso2": "SR",
-            "tier": "farflung"
+            "tier": "enclave"
           },
           {
             "iso2": "NL",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -112,19 +112,19 @@
           },
           {
             "iso2": "BG",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "HR",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "UA",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "MD",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -165,11 +165,11 @@
           },
           {
             "iso2": "LI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MT",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -210,7 +210,7 @@
           },
           {
             "iso2": "IS",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -289,35 +289,35 @@
           },
           {
             "iso2": "BY",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "RS",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MD",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MK",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LI",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "AD",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "SM",
-            "tier": "farflung"
+            "tier": "enclave"
           },
           {
             "iso2": "VA",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -366,15 +366,15 @@
           },
           {
             "iso2": "IS",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LU",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "ME",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -415,11 +415,11 @@
           },
           {
             "iso2": "SM",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "VA",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -464,15 +464,15 @@
           },
           {
             "iso2": "SI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LI",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "MC",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -539,7 +539,7 @@
           },
           {
             "iso2": "RS",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -604,67 +604,67 @@
           },
           {
             "iso2": "FI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LU",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SK",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "EE",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LV",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LT",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "CY",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MT",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "HR",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BG",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "MC",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "SM",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "AD",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "VA",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "ME",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -705,11 +705,11 @@
           },
           {
             "iso2": "AD",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MT",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -762,23 +762,23 @@
           },
           {
             "iso2": "AR",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "KZ",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "DZ",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "CD",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "SA",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -857,15 +857,15 @@
           },
           {
             "iso2": "BE",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "DK",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "LU",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -906,11 +906,11 @@
           },
           {
             "iso2": "AT",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LI",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -955,15 +955,15 @@
           },
           {
             "iso2": "EE",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LV",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "RU",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -1000,11 +1000,11 @@
           },
           {
             "iso2": "FJ",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "TV",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -1075,7 +1075,7 @@
           },
           {
             "iso2": "CY",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -1120,11 +1120,11 @@
           },
           {
             "iso2": "PK",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "NG",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -1177,31 +1177,31 @@
           },
           {
             "iso2": "NP",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MM",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LA",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BT",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "KG",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "TJ",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "AF",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -1238,11 +1238,11 @@
           },
           {
             "iso2": "BT",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "PK",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -1309,23 +1309,23 @@
           },
           {
             "iso2": "ET",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MX",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BT",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "YE",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "ER",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -1374,67 +1374,67 @@
           },
           {
             "iso2": "LI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BF",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BJ",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "NE",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TG",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TD",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "CF",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "CG",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "GA",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "GW",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "GQ",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "KM",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "GN",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "RW",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "BI",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "DJ",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -1487,39 +1487,39 @@
           },
           {
             "iso2": "RW",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BW",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BF",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "CF",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SS",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MW",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BI",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "LS",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "SZ",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -1556,7 +1556,7 @@
           },
           {
             "iso2": "IN",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -1639,15 +1639,15 @@
           },
           {
             "iso2": "GY",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SR",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "FR",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -1680,15 +1680,15 @@
           },
           {
             "iso2": "ET",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "UG",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SS",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -1757,35 +1757,35 @@
           },
           {
             "iso2": "RU",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "KR",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MX",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "CA",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SE",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "FI",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "NL",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "BE",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -1822,11 +1822,11 @@
           },
           {
             "iso2": "MC",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LV",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -1897,11 +1897,11 @@
           },
           {
             "iso2": "KM",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "ST",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -1942,7 +1942,7 @@
           },
           {
             "iso2": "RU",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -2003,23 +2003,23 @@
           },
           {
             "iso2": "PL",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LT",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "AZ",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "NO",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "KP",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -2064,11 +2064,11 @@
           },
           {
             "iso2": "CO",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "VE",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -2143,15 +2143,15 @@
           },
           {
             "iso2": "PY",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BO",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "EC",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -2192,7 +2192,7 @@
           },
           {
             "iso2": "IS",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -2241,31 +2241,31 @@
           },
           {
             "iso2": "BB",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "AG",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "DM",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "GD",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "LC",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "KN",
-            "tier": "farflung"
+            "tier": "enclave"
           },
           {
             "iso2": "VC",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -2306,11 +2306,11 @@
           },
           {
             "iso2": "EC",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "US",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -2389,11 +2389,11 @@
           },
           {
             "iso2": "SK",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LI",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -2434,11 +2434,11 @@
           },
           {
             "iso2": "CN",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MM",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -2503,43 +2503,43 @@
           },
           {
             "iso2": "KE",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MW",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "RW",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "CG",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LS",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "SZ",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "BI",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "MU",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "SC",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "KM",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -2580,19 +2580,19 @@
           },
           {
             "iso2": "CU",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "UY",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "DO",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "PH",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -2671,27 +2671,27 @@
           },
           {
             "iso2": "UZ",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "KG",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TJ",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TM",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "AM",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "AZ",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -2732,11 +2732,11 @@
           },
           {
             "iso2": "CD",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TZ",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -2777,11 +2777,11 @@
           },
           {
             "iso2": "LS",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SZ",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -2826,19 +2826,19 @@
           },
           {
             "iso2": "VE",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "GY",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "SR",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "FR",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -2929,19 +2929,19 @@
           },
           {
             "iso2": "DE",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "RU",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "KR",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BA",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -2974,11 +2974,11 @@
           },
           {
             "iso2": "KZ",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "PW",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -3023,15 +3023,15 @@
           },
           {
             "iso2": "US",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "DK",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "IS",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -3080,19 +3080,19 @@
           },
           {
             "iso2": "NO",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "FI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "PL",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "IT",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -3179,27 +3179,27 @@
           },
           {
             "iso2": "LS",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "GM",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "QA",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BN",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "TL",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "PG",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -3248,15 +3248,15 @@
           },
           {
             "iso2": "LV",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LT",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "RU",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -3297,35 +3297,35 @@
           },
           {
             "iso2": "FJ",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TL",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SB",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "VU",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "WS",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "TO",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "TV",
-            "tier": "farflung"
+            "tier": "enclave"
           },
           {
             "iso2": "NR",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -3378,23 +3378,23 @@
           },
           {
             "iso2": "MC",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LU",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "AD",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "VA",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -3461,43 +3461,43 @@
           },
           {
             "iso2": "SB",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "VU",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "WS",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TO",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "KI",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "MH",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "FM",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "PW",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "TV",
-            "tier": "farflung"
+            "tier": "enclave"
           },
           {
             "iso2": "NR",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -3538,27 +3538,27 @@
           },
           {
             "iso2": "MT",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LV",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LT",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "EE",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BY",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "MD",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -3595,11 +3595,11 @@
           },
           {
             "iso2": "MA",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "GB",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -3636,11 +3636,11 @@
           },
           {
             "iso2": "AZ",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TM",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -3731,39 +3731,39 @@
           },
           {
             "iso2": "AR",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MX",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "GB",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "JP",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "KR",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "UY",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "CL",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "SE",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "CH",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -3800,7 +3800,7 @@
           },
           {
             "iso2": "KP",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -3837,15 +3837,15 @@
           },
           {
             "iso2": "MU",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SC",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "KM",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -3890,15 +3890,15 @@
           },
           {
             "iso2": "PK",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "NG",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "BD",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -3969,7 +3969,7 @@
           },
           {
             "iso2": "LI",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4014,7 +4014,7 @@
           },
           {
             "iso2": "GE",
-            "tier": "raro"
+            "tier": "rara"
           }
         ]
       },
@@ -4055,7 +4055,7 @@
           },
           {
             "iso2": "DE",
-            "tier": "raro"
+            "tier": "rara"
           }
         ]
       },
@@ -4092,7 +4092,7 @@
           },
           {
             "iso2": "SO",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -4163,11 +4163,11 @@
           },
           {
             "iso2": "MV",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BH",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4216,19 +4216,19 @@
           },
           {
             "iso2": "NA",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "PY",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MZ",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BW",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4273,11 +4273,11 @@
           },
           {
             "iso2": "LT",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "RU",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4314,15 +4314,15 @@
           },
           {
             "iso2": "AO",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "NA",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "BW",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -4409,27 +4409,27 @@
           },
           {
             "iso2": "MM",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LA",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MV",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BN",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "TL",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "YE",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4466,15 +4466,15 @@
           },
           {
             "iso2": "HN",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SO",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "FM",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4535,19 +4535,19 @@
           },
           {
             "iso2": "IS",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "PH",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MY",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BN",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4580,11 +4580,11 @@
           },
           {
             "iso2": "ET",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "CD",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -4655,7 +4655,7 @@
           },
           {
             "iso2": "BO",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4700,7 +4700,7 @@
           },
           {
             "iso2": "BA",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4733,11 +4733,11 @@
           },
           {
             "iso2": "AT",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "KE",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4778,7 +4778,7 @@
           },
           {
             "iso2": "YE",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -4849,15 +4849,15 @@
           },
           {
             "iso2": "DM",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "VC",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "KN",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4902,11 +4902,11 @@
           },
           {
             "iso2": "BD",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "PH",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4955,11 +4955,11 @@
           },
           {
             "iso2": "AM",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "AZ",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -4996,11 +4996,11 @@
           },
           {
             "iso2": "GN",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BJ",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -5079,31 +5079,31 @@
           },
           {
             "iso2": "GN",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SL",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "LR",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "CV",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "GM",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "GW",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "BF",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -5136,11 +5136,11 @@
           },
           {
             "iso2": "LU",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "PY",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -5185,31 +5185,31 @@
           },
           {
             "iso2": "ML",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "NE",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TD",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "ZM",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BW",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "CF",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "SS",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -5262,23 +5262,23 @@
           },
           {
             "iso2": "CY",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "ME",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "MK",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "AL",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -5353,11 +5353,11 @@
           },
           {
             "iso2": "SI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "UA",
-            "tier": "elusivo"
+            "tier": "rarissima"
           }
         ]
       },
@@ -5406,11 +5406,11 @@
           },
           {
             "iso2": "BH",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "OM",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -5455,15 +5455,15 @@
           },
           {
             "iso2": "CN",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "NZ",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SE",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -5508,15 +5508,15 @@
           },
           {
             "iso2": "MU",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SC",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MV",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -5587,15 +5587,15 @@
           },
           {
             "iso2": "GB",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "NO",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "FR",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -5640,31 +5640,31 @@
           },
           {
             "iso2": "TD",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "NE",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "AO",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "ML",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "ZA",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "ET",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "MR",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -5713,15 +5713,15 @@
           },
           {
             "iso2": "SS",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "BI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TZ",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -5754,11 +5754,11 @@
           },
           {
             "iso2": "BI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "ZM",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -5829,7 +5829,7 @@
           },
           {
             "iso2": "GB",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -5862,11 +5862,11 @@
           },
           {
             "iso2": "MK",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "KG",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -5903,11 +5903,11 @@
           },
           {
             "iso2": "ST",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "VC",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -5940,11 +5940,11 @@
           },
           {
             "iso2": "UG",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "CD",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -6015,7 +6015,7 @@
           },
           {
             "iso2": "CO",
-            "tier": "raro"
+            "tier": "rara"
           }
         ]
       },
@@ -6096,35 +6096,35 @@
           },
           {
             "iso2": "LB",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SY",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "AL",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "ME",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MC",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SI",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "BA",
-            "tier": "farflung"
+            "tier": "enclave"
           },
           {
             "iso2": "GB",
-            "tier": "raro"
+            "tier": "rara"
           }
         ]
       },
@@ -6165,11 +6165,11 @@
           },
           {
             "iso2": "UY",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "ZA",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -6202,15 +6202,15 @@
           },
           {
             "iso2": "CR",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "NI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "HN",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -6273,11 +6273,11 @@
           },
           {
             "iso2": "KI",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "ST",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -6314,7 +6314,7 @@
           },
           {
             "iso2": "RU",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -6359,11 +6359,11 @@
           },
           {
             "iso2": "AZ",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "AM",
-            "tier": "elusivo"
+            "tier": "rarissima"
           }
         ]
       },
@@ -6396,11 +6396,11 @@
           },
           {
             "iso2": "NE",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "CM",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -6475,11 +6475,11 @@
           },
           {
             "iso2": "JP",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "IE",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -6512,11 +6512,11 @@
           },
           {
             "iso2": "AD",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TD",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -6569,19 +6569,19 @@
           },
           {
             "iso2": "PG",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MY",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TL",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "BN",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -6618,11 +6618,11 @@
           },
           {
             "iso2": "TV",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "NR",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }
@@ -6689,11 +6689,11 @@
           },
           {
             "iso2": "KG",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "TM",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -6734,7 +6734,7 @@
           },
           {
             "iso2": "DK",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -6767,11 +6767,11 @@
           },
           {
             "iso2": "GY",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "SR",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       },
@@ -6808,35 +6808,35 @@
           },
           {
             "iso2": "SB",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "PW",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "MH",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "FM",
-            "tier": "raro"
+            "tier": "rara"
           },
           {
             "iso2": "KI",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "NR",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "TV",
-            "tier": "elusivo"
+            "tier": "rarissima"
           },
           {
             "iso2": "WS",
-            "tier": "farflung"
+            "tier": "enclave"
           }
         ]
       }

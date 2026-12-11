@@ -10,9 +10,9 @@
   const LANGS = ['it', 'en', 'es', 'de', 'fr', 'pt'];
   const STORAGE_KEY = 'geoquiz_v1';
   const TZ = 'Europe/Rome';
-  const TIERS = ['comune', 'non-comune', 'raro', 'elusivo', 'farflung'];
-  const TIER_PTS = { 'comune': 40, 'non-comune': 55, 'raro': 70, 'elusivo': 85, 'farflung': 100 };
-  const GREEN_TIERS = ['raro', 'elusivo', 'farflung'];
+  const TIERS = ['comune', 'non-comune', 'rara', 'rarissima', 'enclave'];
+  const TIER_PTS = { 'comune': 40, 'non-comune': 55, 'rara': 70, 'rarissima': 85, 'enclave': 100 };
+  const GREEN_TIERS = ['rara', 'rarissima', 'enclave'];
   const CONTINENT_BONUS = 25;
   const QUIZ_PTS = 100;
   const MAX_SCORE = 575;

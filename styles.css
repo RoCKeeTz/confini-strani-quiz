@@ -17,9 +17,9 @@
   /* 5 fasce di rarità: colori fissi, uguali in rivelazione e statistiche */
   --tier-comune: #6b7280;
   --tier-non-comune: #2f855a;
-  --tier-raro: #2563c9;
-  --tier-elusivo: #7c3aed;
-  --tier-farflung: #a16207;
+  --tier-rara: #2563c9;
+  --tier-rarissima: #7c3aed;
+  --tier-enclave: #a16207;
   --radius: 12px;
   --tap: 44px;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -44,9 +44,9 @@
     --sea: #1b2530;
     --tier-comune: #9aa3b2;
     --tier-non-comune: #5fcf95;
-    --tier-raro: #7aa7ff;
-    --tier-elusivo: #b794f6;
-    --tier-farflung: #f2c14e;
+    --tier-rara: #7aa7ff;
+    --tier-rarissima: #b794f6;
+    --tier-enclave: #f2c14e;
   }
 }
 
@@ -307,9 +307,9 @@ p { margin: 8px 0; }
 }
 .tier-comune { --tier-color: var(--tier-comune); }
 .tier-non-comune { --tier-color: var(--tier-non-comune); }
-.tier-raro { --tier-color: var(--tier-raro); }
-.tier-elusivo { --tier-color: var(--tier-elusivo); }
-.tier-farflung { --tier-color: var(--tier-farflung); }
+.tier-rara { --tier-color: var(--tier-rara); }
+.tier-rarissima { --tier-color: var(--tier-rarissima); }
+.tier-enclave { --tier-color: var(--tier-enclave); }
 .tier-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
 .tier-names li {
   border: 1px solid var(--border);
