@@ -9,6 +9,6 @@
  */
 window.GEOQUIZ_CONFIG = Object.freeze({
   GAME_NAME: "RareBorders",
-  SHARE_URL: "https://confini-strani-quiz.mailserissimadajeroma.workers.dev",
+  SHARE_URL: "https://rareborders.pages.dev",
   launchDate: "2026-12-14"
 });
