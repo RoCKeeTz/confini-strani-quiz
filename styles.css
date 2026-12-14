@@ -929,7 +929,10 @@ body.map-mode main {
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  /* oceano bordo-bordo: oltre il contorno della proiezione continua il mare, non la carta */
+  background: var(--sea);
 }
+.stage .map-frame .sphere { stroke: none; }
 
 /* controlli +/- discreti, a destra a metà altezza */
 .stage .map-zoom {
@@ -982,6 +985,14 @@ body.map-mode main {
   padding: 12px 14px 14px;
 }
 .hud-sheet .prompt { font-size: 19px; }
+.hud-sheet #btnNext {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 12px;
+  /* sopra e sotto il pulsante una fascia di carta copre le righe che scorrono */
+  box-shadow: 0 -10px 12px -4px rgba(251, 244, 226, 0.95), 0 16px 0 0 #f9f1dd, var(--shadow-hard);
+}
 
 /* barra in basso: scelta dal tocco + continenti */
 .map-dock {

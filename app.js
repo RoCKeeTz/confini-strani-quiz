@@ -27,7 +27,7 @@
   const MARKER_ZOOM_SHARE = 0.25; // puntini visibili sotto il 25% della larghezza del mondo
   const FOCUS_MIN_WIDTH = 160;
   const MAX_VIEW_FACTOR = 2;      // da lontano si può vedere fino a due volte la larghezza del mondo (schermi larghi)
-  const PORTRAIT_WORLD_ZOOM = 1.5; // in verticale il mondo parte leggermente ingrandito (resta sopra la soglia dei puntini)    // inquadratura minima della rivelazione (sotto la soglia dei puntini)
+  const PORTRAIT_WORLD_ZOOM = 1;   // il mondo resta intero anche in verticale: meglio oceano ai bordi che paesi tagliati    // inquadratura minima della rivelazione (sotto la soglia dei puntini)
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   // ------------------------------------------------------------------ stato
@@ -620,6 +620,18 @@
       setActive(-1);
     }
 
+    // Invio: il suggerimento evidenziato, oppure il paese se il nome scritto lo indica senza dubbi
+    function enterChoice() {
+      if (active >= 0 && items[active]) return items[active].iso;
+      const q = normalize(input.value);
+      if (!q) return null;
+      if (!items.length) update();
+      const exact = items.filter((it) => normalize(it.matched) === q || normalize(countryName(it.iso)) === q);
+      if (exact.length === 1) return exact[0].iso;
+      if (items.length === 1) return items[0].iso;
+      return null;
+    }
+
     input.addEventListener('input', update);
     input.addEventListener('blur', () => { setTimeout(() => { if (document.activeElement !== input) closeList(); }, 120); });
     input.addEventListener('keydown', (e) => {
@@ -627,7 +639,8 @@
       else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); setActive(active <= 0 ? items.length - 1 : active - 1); }
       else if (e.key === 'Enter') {
         e.preventDefault();
-        if (active >= 0 && items[active]) pick(items[active].iso);
+        const choice = enterChoice();
+        if (choice) pick(choice);
         else if (input.value.trim()) hint.textContent = t('search.hint');
       } else if (e.key === 'Escape') {
         closeList();
