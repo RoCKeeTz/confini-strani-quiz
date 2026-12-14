@@ -38,7 +38,7 @@
   --tier-non-comune: #1f6642;
   --tier-rara: #224f8f;
   --tier-rarissima: #6b3a8c;
-  --tier-enclave: #9e1c40;
+  --tier-leggendaria: #9e1c40;
 
   --radius: 6px;
   --tap: 44px;
@@ -886,6 +886,154 @@ a:focus-visible {
 .map-pick .map-choices { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; }
 .map-pick .map-choices .btn { flex: 1 1 120px; }
 
+/* ---------------------------------------------------------------- mappa come fondale di gioco */
+/* Nei round e nelle rivelazioni la mappa riempie lo schermo; i pannelli stanno sopra. */
+body.map-mode { overflow: hidden; height: 100dvh; }
+
+body.map-mode .topbar {
+  flex-wrap: nowrap;
+  background: rgba(247, 236, 210, 0.86);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+body.map-mode .brand-wrap { flex: 0 1 auto; }
+body.map-mode .topbar-actions { flex: 1 1 auto; flex-wrap: nowrap; }
+body.map-mode .lang-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+@media (max-width: 459px) {
+  body.map-mode .brand { display: none; }
+}
+
+body.map-mode main {
+  position: relative;
+  z-index: 2;
+  max-width: none;
+  padding: 8px;
+  pointer-events: none;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  height: 100dvh;
+  margin: 0;
+  pointer-events: auto;
+}
+
+.stage .map-frame {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* controlli +/- discreti, a destra a metà altezza */
+.stage .map-zoom {
+  top: 50%;
+  bottom: auto;
+  right: 10px;
+  transform: translateY(-50%);
+}
+.stage .map-zoom .btn {
+  background: rgba(251, 244, 226, 0.88);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* pannelli di carta semitrasparente */
+.hud {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  background: rgba(251, 244, 226, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+}
+
+.hud-top {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 10px 12px 8px;
+}
+.hud-top .round-head { padding-bottom: 6px; }
+.hud-top .cat-badge { margin-top: 8px; }
+.hud-top .prompt { margin: 8px 0 4px; font-size: 20px; line-height: 1.25; }
+.hud-top .hud-help { margin: 0 0 8px; font-size: 13px; }
+.hud-top .hint:empty { min-height: 0; margin: 0; }
+.hud-top .combo input { min-height: 48px; }
+
+/* rivelazione: foglio che scorre sopra la mappa */
+.hud-sheet {
+  position: fixed;
+  z-index: 1;
+  left: 8px;
+  right: 8px;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  max-height: 58dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px 14px;
+}
+.hud-sheet .prompt { font-size: 19px; }
+
+/* barra in basso: scelta dal tocco + continenti */
+.map-dock {
+  position: fixed;
+  z-index: 1;
+  left: 8px;
+  right: 8px;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 560px;
+  margin: 0 auto;
+  pointer-events: none;
+}
+.map-dock > * { pointer-events: auto; }
+.map-dock .map-regions { margin: 0; padding: 2px 0; }
+.map-dock .region-pill { background: rgba(251, 244, 226, 0.9); }
+.map-dock .region-pill[aria-pressed="true"] { background: var(--airmail-blue); }
+.map-dock .map-pick {
+  margin: 0;
+  background: rgba(251, 244, 226, 0.95);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+@media (min-width: 900px) {
+  body.map-mode main { padding: 16px; }
+  .hud-top { position: fixed; top: 84px; left: 16px; width: 400px; margin: 0; }
+  .hud-sheet { top: 84px; left: 16px; right: auto; bottom: 16px; width: 420px; max-height: none; }
+  .map-dock { left: 452px; right: 76px; max-width: none; margin: 0; bottom: 16px; }
+}
+
+/* puntini dei microstati: invisibili a vista mondo, in dissolvenza da vicino */
+.map-frame #marker-pins { opacity: 0; transition: opacity 220ms ease; }
+.map-frame svg.markers-on #marker-pins { opacity: 1; }
+.map-frame #markers .marker { pointer-events: none; }
+.map-frame svg.markers-on #markers .marker { pointer-events: auto; }
+
+/* evidenziazioni della rivelazione: colore + tratteggio, non solo colore */
+.map-frame #countries .country.mark-answer { fill: var(--gold-soft); stroke: var(--gold); }
+.map-frame #countries .country.mark-correct { fill: var(--ok); stroke: var(--ink); stroke-width: 2; }
+.map-frame #countries .country.mark-wrong {
+  fill: var(--stamp-red); stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 2;
+}
+.map-frame #marker-pins .marker-pin.mark-answer { fill: var(--gold-soft); stroke: var(--gold); }
+.map-frame #marker-pins .marker-pin.mark-correct { fill: var(--ok); stroke: var(--ink); }
+.map-frame #marker-pins .marker-pin.mark-wrong { fill: var(--stamp-red); stroke: var(--ink); stroke-dasharray: 3 2; }
+.stage.is-readonly .map-frame #countries .country { cursor: grab; }
+/* nella rivelazione restano solo i puntini dei paesi evidenziati */
+.stage.is-readonly .map-frame #marker-pins .marker-pin:not(.mark-answer):not(.mark-correct):not(.mark-wrong) { display: none; }
+
 /* ---------------------------------------------------------------- domanda finale */
 .options { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
 @media (min-width: 480px) { .options { grid-template-columns: 1fr 1fr; } }
@@ -951,7 +1099,7 @@ a:focus-visible {
 .tier-non-comune { --tier-color: var(--tier-non-comune); }
 .tier-rara { --tier-color: var(--tier-rara); }
 .tier-rarissima { --tier-color: var(--tier-rarissima); }
-.tier-enclave { --tier-color: var(--tier-enclave); }
+.tier-leggendaria { --tier-color: var(--tier-leggendaria); }
 
 .tier-chip {
   display: inline-flex;
@@ -975,8 +1123,8 @@ a:focus-visible {
 .tier-chip.tier-non-comune::before { content: "◇"; }
 .tier-chip.tier-rara::before { content: "△"; }
 .tier-chip.tier-rarissima::before { content: "✦"; }
-.tier-chip.tier-enclave { border-width: 3px; }
-.tier-chip.tier-enclave::before { content: "★"; }
+.tier-chip.tier-leggendaria { border-width: 3px; }
+.tier-chip.tier-leggendaria::before { content: "★"; }
 
 .tier-group { margin: 14px 0; }
 .tier-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

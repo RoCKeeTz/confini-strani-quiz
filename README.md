@@ -11,7 +11,7 @@ La serie ha **5 round**, senza timer:
 - **Round 1-4 — rarità.** Un prompt con molte risposte valide (es. "Nomina un paese che confina con la Francia").
   Si risponde con **un solo paese**, cercandolo per nome (autocompletamento) oppure toccandolo sulla mappa.
   Ogni risposta valida ha una fascia fissata a mano nei dati:
-  Comune 40 km · Non comune 55 km · Rara 70 km · Rarissima 85 km · Enclave 100 km. Risposta non valida: 0 km.
+  Comune 40 km · Non comune 55 km · Rara 70 km · Rarissima 85 km · Leggendaria 100 km. Risposta non valida: 0 km.
   **Bonus continente +25 km** (round 2, 3 e 4) se la risposta valida è su un continente diverso da quella valida del round precedente.
   Un paese si può usare una sola volta per serie.
   Dopo ogni round si vedono tutte le risposte valide per fascia e la "nota di campo".
@@ -60,7 +60,7 @@ Regole da rispettare:
   - giorno ciclo 3 (serie #3, #6, #9, …): `capitali-citta`, `bandiere-simboli`, `isole-enclavi`, `numeri`
   - Regola rapida: (numero serie − 1) diviso 3, resto 0 → ciclo 1, resto 1 → ciclo 2, resto 2 → ciclo 3.
 - Ogni round rarità: **almeno 4 risposte valide**, **almeno 2 fasce diverse**, ed elenca **tutte** le risposte valide.
-- Fasce ammesse (dalla più ovvia alla più rara): `comune`, `non-comune`, `rara`, `rarissima`, `enclave`.
+- Fasce ammesse (dalla più ovvia alla più rara): `comune`, `non-comune`, `rara`, `rarissima`, `leggendaria` (al massimo 1 per round, 2 se le risposte sono almeno 12).
 - Paesi indicati col codice ISO a 2 lettere presente in `data/countries.json`.
 - Quiz: esattamente 4 opzioni (`optionsIso2`) e una sola corretta (`correctIso2`, che deve essere tra le 4).
   L'ordine dei pulsanti viene mescolato dal gioco, uguale per tutti.
@@ -162,7 +162,7 @@ e una virgola:
         },
         {
           "iso2": "CH",
-          "tier": "enclave"
+          "tier": "leggendaria"
         }
       ]
     },
@@ -199,7 +199,7 @@ e una virgola:
         },
         {
           "iso2": "KP",
-          "tier": "enclave"
+          "tier": "leggendaria"
         }
       ]
     },
@@ -244,7 +244,7 @@ e una virgola:
         },
         {
           "iso2": "KM",
-          "tier": "enclave"
+          "tier": "leggendaria"
         }
       ]
     },
@@ -297,7 +297,7 @@ e una virgola:
         },
         {
           "iso2": "BD",
-          "tier": "enclave"
+          "tier": "leggendaria"
         }
       ]
     }

@@ -47,23 +47,23 @@
           },
           {
             "iso2": "AD",
-            "tier": "enclave"
+            "tier": "rara"
           },
           {
             "iso2": "MC",
-            "tier": "enclave"
+            "tier": "rara"
           },
           {
             "iso2": "BR",
-            "tier": "enclave"
+            "tier": "rarissima"
           },
           {
             "iso2": "SR",
-            "tier": "enclave"
+            "tier": "leggendaria"
           },
           {
             "iso2": "NL",
-            "tier": "enclave"
+            "tier": "rarissima"
           }
         ]
       },
@@ -124,7 +124,7 @@
           },
           {
             "iso2": "MD",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -169,7 +169,7 @@
           },
           {
             "iso2": "MT",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -210,7 +210,7 @@
           },
           {
             "iso2": "IS",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -313,11 +313,11 @@
           },
           {
             "iso2": "SM",
-            "tier": "enclave"
+            "tier": "leggendaria"
           },
           {
             "iso2": "VA",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -374,7 +374,7 @@
           },
           {
             "iso2": "ME",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -419,7 +419,7 @@
           },
           {
             "iso2": "VA",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -472,7 +472,7 @@
           },
           {
             "iso2": "MC",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -539,7 +539,7 @@
           },
           {
             "iso2": "RS",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -664,7 +664,7 @@
           },
           {
             "iso2": "ME",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -709,7 +709,7 @@
           },
           {
             "iso2": "MT",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -778,7 +778,7 @@
           },
           {
             "iso2": "SA",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -865,7 +865,7 @@
           },
           {
             "iso2": "LU",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -910,7 +910,7 @@
           },
           {
             "iso2": "LI",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -963,7 +963,7 @@
           },
           {
             "iso2": "RU",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -1004,7 +1004,7 @@
           },
           {
             "iso2": "TV",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -1075,7 +1075,7 @@
           },
           {
             "iso2": "CY",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -1124,7 +1124,7 @@
           },
           {
             "iso2": "NG",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -1201,7 +1201,7 @@
           },
           {
             "iso2": "AF",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -1242,7 +1242,7 @@
           },
           {
             "iso2": "PK",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -1325,7 +1325,7 @@
           },
           {
             "iso2": "ER",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -1434,7 +1434,7 @@
           },
           {
             "iso2": "DJ",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -1519,7 +1519,7 @@
           },
           {
             "iso2": "SZ",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -1556,7 +1556,7 @@
           },
           {
             "iso2": "IN",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -1647,7 +1647,7 @@
           },
           {
             "iso2": "FR",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -1688,7 +1688,7 @@
           },
           {
             "iso2": "SS",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -1785,7 +1785,7 @@
           },
           {
             "iso2": "BE",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -1826,7 +1826,7 @@
           },
           {
             "iso2": "LV",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -1901,7 +1901,7 @@
           },
           {
             "iso2": "ST",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -1942,7 +1942,7 @@
           },
           {
             "iso2": "RU",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -2019,7 +2019,7 @@
           },
           {
             "iso2": "KP",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -2068,7 +2068,7 @@
           },
           {
             "iso2": "VE",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -2151,7 +2151,7 @@
           },
           {
             "iso2": "EC",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -2192,7 +2192,7 @@
           },
           {
             "iso2": "IS",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -2261,11 +2261,11 @@
           },
           {
             "iso2": "KN",
-            "tier": "enclave"
+            "tier": "leggendaria"
           },
           {
             "iso2": "VC",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -2310,7 +2310,7 @@
           },
           {
             "iso2": "US",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -2393,7 +2393,7 @@
           },
           {
             "iso2": "LI",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -2438,7 +2438,7 @@
           },
           {
             "iso2": "MM",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -2539,7 +2539,7 @@
           },
           {
             "iso2": "KM",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -2592,7 +2592,7 @@
           },
           {
             "iso2": "PH",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -2691,7 +2691,7 @@
           },
           {
             "iso2": "AZ",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -2736,7 +2736,7 @@
           },
           {
             "iso2": "TZ",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -2781,7 +2781,7 @@
           },
           {
             "iso2": "SZ",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -2838,7 +2838,7 @@
           },
           {
             "iso2": "FR",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -2941,7 +2941,7 @@
           },
           {
             "iso2": "BA",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -2978,7 +2978,7 @@
           },
           {
             "iso2": "PW",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -3031,7 +3031,7 @@
           },
           {
             "iso2": "IS",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -3092,7 +3092,7 @@
           },
           {
             "iso2": "IT",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -3199,7 +3199,7 @@
           },
           {
             "iso2": "PG",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -3256,7 +3256,7 @@
           },
           {
             "iso2": "RU",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -3321,11 +3321,11 @@
           },
           {
             "iso2": "TV",
-            "tier": "enclave"
+            "tier": "leggendaria"
           },
           {
             "iso2": "NR",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -3394,7 +3394,7 @@
           },
           {
             "iso2": "VA",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -3493,11 +3493,11 @@
           },
           {
             "iso2": "TV",
-            "tier": "enclave"
+            "tier": "leggendaria"
           },
           {
             "iso2": "NR",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -3558,7 +3558,7 @@
           },
           {
             "iso2": "MD",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -3599,7 +3599,7 @@
           },
           {
             "iso2": "GB",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -3640,7 +3640,7 @@
           },
           {
             "iso2": "TM",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -3763,7 +3763,7 @@
           },
           {
             "iso2": "CH",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -3800,7 +3800,7 @@
           },
           {
             "iso2": "KP",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -3845,7 +3845,7 @@
           },
           {
             "iso2": "KM",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -3898,7 +3898,7 @@
           },
           {
             "iso2": "BD",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -3969,7 +3969,7 @@
           },
           {
             "iso2": "LI",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4067,7 +4067,7 @@
           },
           {
             "iso2": "KZ",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4104,7 +4104,7 @@
           },
           {
             "iso2": "SO",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -4179,7 +4179,7 @@
           },
           {
             "iso2": "BH",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4240,7 +4240,7 @@
           },
           {
             "iso2": "BW",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4289,7 +4289,7 @@
           },
           {
             "iso2": "RU",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4334,7 +4334,7 @@
           },
           {
             "iso2": "BW",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -4441,7 +4441,7 @@
           },
           {
             "iso2": "YE",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4486,7 +4486,7 @@
           },
           {
             "iso2": "FM",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4559,7 +4559,7 @@
           },
           {
             "iso2": "BN",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4596,7 +4596,7 @@
           },
           {
             "iso2": "CD",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -4667,7 +4667,7 @@
           },
           {
             "iso2": "BO",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4712,7 +4712,7 @@
           },
           {
             "iso2": "BA",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4749,7 +4749,7 @@
           },
           {
             "iso2": "KE",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4790,7 +4790,7 @@
           },
           {
             "iso2": "YE",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -4869,7 +4869,7 @@
           },
           {
             "iso2": "KN",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4918,7 +4918,7 @@
           },
           {
             "iso2": "PH",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -4971,7 +4971,7 @@
           },
           {
             "iso2": "AZ",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -5012,7 +5012,7 @@
           },
           {
             "iso2": "BJ",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -5115,7 +5115,7 @@
           },
           {
             "iso2": "BF",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -5152,7 +5152,7 @@
           },
           {
             "iso2": "PY",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -5221,7 +5221,7 @@
           },
           {
             "iso2": "SS",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -5290,7 +5290,7 @@
           },
           {
             "iso2": "AL",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -5422,7 +5422,7 @@
           },
           {
             "iso2": "OM",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -5475,7 +5475,7 @@
           },
           {
             "iso2": "SE",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -5528,7 +5528,7 @@
           },
           {
             "iso2": "MV",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -5607,7 +5607,7 @@
           },
           {
             "iso2": "FR",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -5676,7 +5676,7 @@
           },
           {
             "iso2": "MR",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -5733,7 +5733,7 @@
           },
           {
             "iso2": "TZ",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -5770,7 +5770,7 @@
           },
           {
             "iso2": "ZM",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -5841,7 +5841,7 @@
           },
           {
             "iso2": "GB",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -5878,7 +5878,7 @@
           },
           {
             "iso2": "KG",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -5919,7 +5919,7 @@
           },
           {
             "iso2": "VC",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -5956,7 +5956,7 @@
           },
           {
             "iso2": "CD",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -6132,7 +6132,7 @@
           },
           {
             "iso2": "BA",
-            "tier": "enclave"
+            "tier": "leggendaria"
           },
           {
             "iso2": "GB",
@@ -6181,7 +6181,7 @@
           },
           {
             "iso2": "ZA",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -6222,7 +6222,7 @@
           },
           {
             "iso2": "HN",
-            "tier": "enclave"
+            "tier": "leggendaria"
           },
           {
             "iso2": "BO",
@@ -6293,7 +6293,7 @@
           },
           {
             "iso2": "ST",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -6330,7 +6330,7 @@
           },
           {
             "iso2": "RU",
-            "tier": "enclave"
+            "tier": "rarissima"
           },
           {
             "iso2": "GE",
@@ -6338,7 +6338,7 @@
           },
           {
             "iso2": "AZ",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -6424,7 +6424,7 @@
           },
           {
             "iso2": "CM",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -6503,7 +6503,7 @@
           },
           {
             "iso2": "IE",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -6540,7 +6540,7 @@
           },
           {
             "iso2": "TD",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -6605,7 +6605,7 @@
           },
           {
             "iso2": "BN",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -6646,7 +6646,7 @@
           },
           {
             "iso2": "NR",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }
@@ -6717,7 +6717,7 @@
           },
           {
             "iso2": "TM",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -6758,7 +6758,7 @@
           },
           {
             "iso2": "DK",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -6795,7 +6795,7 @@
           },
           {
             "iso2": "SR",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       },
@@ -6860,7 +6860,7 @@
           },
           {
             "iso2": "WS",
-            "tier": "enclave"
+            "tier": "leggendaria"
           }
         ]
       }

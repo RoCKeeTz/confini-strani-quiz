@@ -10,9 +10,9 @@
   const LANGS = ['it', 'en', 'es', 'de', 'fr', 'pt'];
   const STORAGE_KEY = 'geoquiz_v1';
   const TZ = 'Europe/Rome';
-  const TIERS = ['comune', 'non-comune', 'rara', 'rarissima', 'enclave'];
-  const TIER_PTS = { 'comune': 40, 'non-comune': 55, 'rara': 70, 'rarissima': 85, 'enclave': 100 };
-  const GREEN_TIERS = ['rara', 'rarissima', 'enclave'];
+  const TIERS = ['comune', 'non-comune', 'rara', 'rarissima', 'leggendaria'];
+  const TIER_PTS = { 'comune': 40, 'non-comune': 55, 'rara': 70, 'rarissima': 85, 'leggendaria': 100 };
+  const GREEN_TIERS = ['rara', 'rarissima', 'leggendaria'];
   const CONTINENT_BONUS = 25;
   const QUIZ_PTS = 100;
   const RARITY_ROUNDS = 4;
@@ -23,7 +23,11 @@
   let WORLD_VIEW = [0, 0, 1000, 507]; // sovrascritto con il viewBox reale di assets/world.svg
   const MIN_ZOOM_WIDTH = 42;
   const MARKER_HIT_RADIUS_PX = 23; // >= 44px diametro sullo schermo
-  const MARKER_PIN_RADIUS_PX = 5.5;
+  const MARKER_PIN_RADIUS_PX = 4.5;
+  const MARKER_ZOOM_SHARE = 0.25; // puntini visibili sotto il 25% della larghezza del mondo
+  const FOCUS_MIN_WIDTH = 160;
+  const MAX_VIEW_FACTOR = 2;      // da lontano si può vedere fino a due volte la larghezza del mondo (schermi larghi)
+  const PORTRAIT_WORLD_ZOOM = 1.5; // in verticale il mondo parte leggermente ingrandito (resta sopra la soglia dei puntini)    // inquadratura minima della rivelazione (sotto la soglia dei puntini)
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   // ------------------------------------------------------------------ stato
@@ -192,6 +196,10 @@
     const st = Object.assign({}, DEFAULT_STATE, raw && typeof raw === 'object' ? raw : {});
     if (!LANGS.includes(st.lang)) st.lang = null;
     if (st.today && (typeof st.today !== 'object' || !Array.isArray(st.today.answers))) st.today = null;
+    // fascia rinominata il 14/12/2026: i risultati salvati con il vecchio nome restano validi
+    if (st.today) {
+      for (const a of st.today.answers) if (a && a.tier === 'enclave') a.tier = 'leggendaria';
+    }
     return st;
   }
 
@@ -328,8 +336,10 @@
     rerender = render;
     const nodes = render();
     $app.replaceChildren(...[].concat(nodes));
+    document.body.classList.toggle('map-mode', !!$app.querySelector('.stage'));
     const target = focusSelector ? $app.querySelector(focusSelector) : null;
-    (target || $app.querySelector('h1, h2') || $app).focus({ preventScroll: false });
+    // sopra la mappa i pannelli scorrono da soli: il fuoco non deve spostarli
+    (target || $app.querySelector('h1, h2') || $app).focus({ preventScroll: document.body.classList.contains('map-mode') });
     window.scrollTo(0, 0);
   }
 
@@ -543,9 +553,8 @@
     return svg;
   }
 
-  function renderRarityRound(idx) {
-    const round = series.rarityRounds[idx];
-    const used = new Set(usedIsos());
+  // Campo di ricerca con suggerimenti: usato da tutti i round (rarità e domanda finale)
+  function searchCombo(used, onPick) {
     const listId = 'suggestions';
     const input = el('input', {
       id: 'countryInput', type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
@@ -566,7 +575,7 @@
         input.focus();
         return;
       }
-      submitRarity(idx, iso);
+      onPick(iso);
     }
 
     function setActive(i) {
@@ -625,15 +634,27 @@
       }
     });
 
+    return {
+      pick,
+      nodes: [
+        el('label', { class: 'visually-hidden', for: 'countryInput', text: t('search.label') }),
+        el('div', { class: 'combo' }, searchIconSvg(), input, list),
+        hint
+      ]
+    };
+  }
+
+  function renderRarityRound(idx) {
+    const round = series.rarityRounds[idx];
+    const used = new Set(usedIsos());
+    const combo = searchCombo(used, (iso) => submitRarity(idx, iso));
     return [
-      roundHeader(idx, false),
-      el('p', { class: 'prompt', id: 'promptText', text: tx(round.prompt) }),
-      el('p', { class: 'muted small', text: t('round.rarityHelp') }),
-      el('label', { class: 'field-label', for: 'countryInput', text: t('search.label') }),
-      el('div', { class: 'combo' }, searchIconSvg(), input, list),
-      hint,
-      mapBlock(used, (iso) => pick(iso)),
-      el('p', { class: 'map-caption', text: t('map.caption') })
+      el('section', { class: 'hud hud-top' },
+        roundHeader(idx, false),
+        el('p', { class: 'prompt', id: 'promptText', text: tx(round.prompt) }),
+        el('p', { class: 'muted small hud-help', text: t('round.rarityHelp') }),
+        ...combo.nodes),
+      mapBlock(used, combo.pick)
     ];
   }
 
@@ -703,7 +724,11 @@
           n.name, n.iso === ans.iso ? el('span', { class: 'visually-hidden', text: ' (' + t('reveal.yours') + ')' }) : null))));
     });
 
+    const marks = {};
+    for (const a of round.answers) marks[a.iso2] = 'answer';
+    marks[ans.iso] = ans.valid ? 'correct' : 'wrong';
     return [
+      el('section', { class: 'hud hud-sheet' },
       roundHeader(idx, false),
       el('p', { class: 'prompt', text: tx(round.prompt) }),
       el('div', { class: 'postage-stamp' },
@@ -720,43 +745,24 @@
       el('h3', { text: t('reveal.allAnswers') }),
       el('div', null, groups),
       el('div', { class: 'note' }, el('h3', { text: t('reveal.fieldNote') }), el('p', { text: tx(round.fieldNote) })),
-      el('button', { type: 'button', class: 'btn btn-primary', id: 'btnNext', text: t('btn.next'), onclick: () => { if (!dayChanged()) goToRound(idx + 1); } })
+      el('button', { type: 'button', class: 'btn btn-primary', id: 'btnNext', text: t('btn.next'), onclick: () => { if (!dayChanged()) goToRound(idx + 1); } })),
+      mapBlock(new Set(), null, { marks, focus: [ans.iso] })
     ];
   }
 
   // ------------------------------------------------------------------ round quiz
-  function seededRandom(seedStr) {
-    let h = 2166136261;
-    for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
-    let a = h >>> 0;
-    return function () {
-      a |= 0; a = (a + 0x6D2B79F5) | 0;
-      let r = Math.imul(a ^ (a >>> 15), 1 | a);
-      r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
-      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
-  function quizOptions() {
-    const opts = series.quiz.optionsIso2.slice();
-    const rnd = seededRandom(series.date + '|quiz');
-    for (let i = opts.length - 1; i > 0; i--) {
-      const j = Math.floor(rnd() * (i + 1));
-      [opts[i], opts[j]] = [opts[j], opts[i]];
-    }
-    return opts;
-  }
-
+  // La domanda finale si gioca come gli altri round: tocco sulla mappa o nome scritto.
+  // Nessun paese è "già usato" qui: la risposta può coincidere con uno dei round precedenti.
   function renderQuizRound() {
     const idx = RARITY_ROUNDS;
+    const none = new Set();
+    const combo = searchCombo(none, (iso) => submitQuiz(iso));
     return [
-      roundHeader(idx, true),
-      el('p', { class: 'prompt', id: 'quizQuestion', text: tx(series.quiz.question) }),
-      el('div', { class: 'options', role: 'group', 'aria-labelledby': 'quizQuestion' },
-        quizOptions().map((iso) => el('button', {
-          type: 'button', class: 'btn option', text: countryName(iso),
-          onclick: () => submitQuiz(iso)
-        })))
+      el('section', { class: 'hud hud-top' },
+        roundHeader(idx, true),
+        el('p', { class: 'prompt', id: 'quizQuestion', text: tx(series.quiz.question) }),
+        ...combo.nodes),
+      mapBlock(none, combo.pick)
     ];
   }
 
@@ -800,22 +806,23 @@
   function renderQuizReveal() {
     const ans = S.today.answers[RARITY_ROUNDS];
     const correctIso = series.quiz.correctIso2;
+    const marks = { [correctIso]: 'correct' };
+    if (!ans.correct) marks[ans.iso] = 'wrong';
     return [
-      roundHeader(RARITY_ROUNDS, true),
-      el('p', { class: 'prompt', text: tx(series.quiz.question) }),
-      el('div', { class: 'options' }, quizOptions().map((iso) => el('button', {
-        type: 'button', class: 'btn option' + (iso === correctIso ? ' correct' : (iso === ans.iso ? ' wrong' : '')),
-        disabled: true, text: countryName(iso)
-      }))),
-      el('div', { class: 'postage-stamp' },
-        el('div', { class: 'postage-inner' },
-          el('p', {
-            class: 'result-line ' + (ans.correct ? 'ok' : 'bad'),
-            text: (ans.correct ? '✓ ' : '✕ ') + (ans.correct ? t('quiz.correct') : t('quiz.wrong'))
-          }),
-          el('p', { text: t('quiz.correctAnswer', { name: countryName(correctIso) }) }))),
-      el('div', { class: 'note' }, el('h3', { text: t('quiz.fact') }), el('p', { text: tx(series.quiz.fact) })),
-      el('button', { type: 'button', class: 'btn btn-primary', id: 'btnNext', text: t('btn.next'), onclick: () => setScreen(renderFinal) })
+      el('section', { class: 'hud hud-sheet' },
+        roundHeader(RARITY_ROUNDS, true),
+        el('p', { class: 'prompt', text: tx(series.quiz.question) }),
+        el('div', { class: 'postage-stamp' },
+          el('div', { class: 'postage-inner' },
+            el('p', {
+              class: 'result-line ' + (ans.correct ? 'ok' : 'bad'),
+              text: (ans.correct ? '✓ ' : '✕ ') + (ans.correct ? t('quiz.correct') : t('quiz.wrong'))
+            }),
+            ans.correct ? null : el('p', { text: '✕ ' + countryName(ans.iso) }),
+            el('p', { text: '✓ ' + t('quiz.correctAnswer', { name: countryName(correctIso) }) }))),
+        el('div', { class: 'note' }, el('h3', { text: t('quiz.fact') }), el('p', { text: tx(series.quiz.fact) })),
+        el('button', { type: 'button', class: 'btn btn-primary', id: 'btnNext', text: t('btn.next'), onclick: () => setScreen(renderFinal) })),
+      mapBlock(new Set(), null, { marks, focus: Object.keys(marks) })
     ];
   }
 
@@ -1017,8 +1024,14 @@
     return boxes;
   }
 
-  function mapBlock(used, onConfirm) {
+  // Mappa a tutto schermo (fondale della schermata di gioco).
+  // onConfirm assente = sola lettura (rivelazione): niente selezione, solo zoom e pan.
+  // opts.marks: { iso: 'answer' | 'correct' | 'wrong' } evidenzia paesi; opts.focus: paesi da inquadrare.
+  function mapBlock(used, onConfirm, opts) {
     if (!MAP_TEMPLATE) return null;
+    const options = opts || {};
+    const readOnly = typeof onConfirm !== 'function';
+    const marks = options.marks || {};
     const svg = MAP_TEMPLATE.cloneNode(true);
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', t('map.aria'));
@@ -1033,6 +1046,7 @@
       const iso = p.getAttribute('data-iso');
       countryMap.set(iso, p);
       if (used.has(iso)) p.classList.add('used');
+      if (marks[iso]) p.classList.add('mark-' + marks[iso]);
       const title = document.createElementNS(SVG_NS, 'title');
       title.textContent = countryName(iso);
       p.prepend(title);
@@ -1053,7 +1067,7 @@
         m.replaceChildren(title);
 
         const pin = document.createElementNS(SVG_NS, 'circle');
-        pin.setAttribute('class', 'marker-pin' + (used.has(iso) ? ' used' : ''));
+        pin.setAttribute('class', 'marker-pin' + (used.has(iso) ? ' used' : '') + (marks[iso] ? ' mark-' + marks[iso] : ''));
         pin.setAttribute('data-iso', iso);
         pin.setAttribute('cx', String(cx));
         pin.setAttribute('cy', String(cy));
@@ -1069,6 +1083,7 @@
     let lastZoomW = -1;
     let selected = null;
     let activeRegion = 'world';
+    let userMoved = false; // dopo uno zoom o un trascinamento la vista non si reimposta da sola
 
     const pickBox = el('div', { class: 'map-pick', hidden: true, 'aria-live': 'polite' });
     const pickText = el('strong');
@@ -1102,7 +1117,6 @@
         choiceWrap.hidden = true;
         confirmBtn.hidden = false;
         pickBox.hidden = false;
-        pickBox.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       } else {
         pickBox.hidden = true;
       }
@@ -1118,10 +1132,9 @@
       choiceWrap.hidden = false;
       confirmBtn.hidden = true;
       pickBox.hidden = false;
-      pickBox.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     }
 
-    confirmBtn.addEventListener('click', () => { if (selected) onConfirm(selected); });
+    confirmBtn.addEventListener('click', () => { if (selected && !readOnly) onConfirm(selected); });
     cancelBtn.addEventListener('click', () => setSelected(null));
 
     function frameSize() {
@@ -1136,35 +1149,64 @@
       return Math.max(vb[2] / w, vb[3] / h);
     }
 
+    // Spazio coperto da barra in alto, pannelli e barra in basso: la mappa si inquadra nel resto
+    function insets() {
+      const fr = frame.getBoundingClientRect();
+      const out = { top: 0, right: 0, bottom: 0, left: 0 };
+      if (!fr.width || !fr.height) return out;
+      const bar = document.querySelector('.topbar');
+      if (bar) out.top = Math.max(0, bar.getBoundingClientRect().bottom - fr.top);
+      for (const node of document.querySelectorAll('.hud, .map-dock')) {
+        const r = node.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        if (r.width < fr.width * 0.6 && !node.classList.contains('map-dock')) {
+          out.left = Math.max(out.left, r.right - fr.left); // pannello laterale (schermi larghi)
+        } else if (node.classList.contains('hud-top')) {
+          out.top = Math.max(out.top, r.bottom - fr.top);
+        } else {
+          out.bottom = Math.max(out.bottom, fr.bottom - r.top); // foglio della rivelazione o barra in basso
+        }
+      }
+      // mai meno di un terzo dello schermo per la mappa
+      const freeH = fr.height - out.top - out.bottom;
+      if (freeH < fr.height / 3) { out.top = 0; out.bottom = 0; }
+      if (fr.width - out.left - out.right < fr.width / 3) out.left = 0;
+      return out;
+    }
+
     function clampViewBox(next) {
       const { w, h } = frameSize();
       const ratio = w / h;
-      let vw = Math.min(WORLD_VIEW[2], Math.max(MIN_ZOOM_WIDTH, next[2]));
-      let vh = vw / ratio;
-      let vx = next[0];
-      let vy = next[1];
-      const cx = vx + vw / 2;
-      const cy = vy + vh / 2;
-      const clampedCx = Math.min(WORLD_VIEW[2], Math.max(0, cx));
-      const clampedCy = Math.min(WORLD_VIEW[3], Math.max(0, cy));
-      vx = clampedCx - vw / 2;
-      vy = clampedCy - vh / 2;
-      return [vx, vy, vw, vh];
+      const vw = Math.min(WORLD_VIEW[2] * MAX_VIEW_FACTOR, Math.max(MIN_ZOOM_WIDTH, next[2]));
+      const vh = vw / ratio;
+      const cx = next[0] + vw / 2;
+      const cy = next[1] + vh / 2;
+      // il centro può uscire un po' dal mondo, così una regione resta visibile accanto ai pannelli
+      const mx = vw * 0.35;
+      const my = vh * 0.35;
+      const clampedCx = Math.min(WORLD_VIEW[2] + mx, Math.max(-mx, cx));
+      const clampedCy = Math.min(WORLD_VIEW[3] + my, Math.max(-my, cy));
+      return [clampedCx - vw / 2, clampedCy - vh / 2, vw, vh];
     }
 
-    function fitBox(box) {
+    // Inquadra il riquadro nello spazio libero; sui telefoni in verticale il mondo è un po' ingrandito
+    let freeShare = 1; // quota della larghezza dello schermo non coperta da pannelli laterali
+    function fitBox(box, isWorld) {
       const { w, h } = frameSize();
-      const ratio = w / h;
+      const ins = insets();
+      const fw = Math.max(1, w - ins.left - ins.right);
+      freeShare = fw / w;
+      const fh = Math.max(1, h - ins.top - ins.bottom);
       let [bx, by, bw, bh] = box;
       const cx = bx + bw / 2;
       const cy = by + bh / 2;
-      if (bw / bh < ratio) bw = bh * ratio;
-      else bh = bw / ratio;
-      if (bw > WORLD_VIEW[2]) {
-        bw = WORLD_VIEW[2];
-        bh = bw / ratio;
-      }
-      return [cx - bw / 2, cy - bh / 2, bw, bh];
+      if (isWorld && fw / fh < 1) bw = bw / PORTRAIT_WORLD_ZOOM;
+      const u = Math.max(bw / fw, bh / fh);
+      const vw = w * u;
+      const vh = h * u;
+      const vx = cx - (ins.left + fw / 2) * u;
+      const vy = cy - (ins.top + fh / 2) * u;
+      return [vx, vy, vw, vh];
     }
 
     function updateMarkerSizes(force) {
@@ -1179,8 +1221,13 @@
       }
     }
 
+    // I puntini dei microstati compaiono solo da vicino: a vista mondo la mappa resta pulita
+    let markersOn = false;
     function applyView(forceMarkers) {
       svg.setAttribute('viewBox', vb.map((v) => v.toFixed(2)).join(' '));
+      // larghezza visibile = parte della vista non coperta dai pannelli laterali
+      markersOn = vb[2] * freeShare < WORLD_VIEW[2] * MARKER_ZOOM_SHARE;
+      svg.classList.toggle('markers-on', markersOn);
       updateMarkerSizes(forceMarkers);
     }
 
@@ -1192,11 +1239,12 @@
         fx = Math.min(1, Math.max(0, (anchorClientX - rect.left) / rect.width));
         fy = Math.min(1, Math.max(0, (anchorClientY - rect.top) / rect.height));
       }
-      const nextW = Math.min(WORLD_VIEW[2], Math.max(MIN_ZOOM_WIDTH, vb[2] * factor));
+      const nextW = Math.min(WORLD_VIEW[2] * MAX_VIEW_FACTOR, Math.max(MIN_ZOOM_WIDTH, vb[2] * factor));
       const nextH = nextW * (h / w);
       const ax = vb[0] + fx * vb[2];
       const ay = vb[1] + fy * vb[3];
       vb = clampViewBox([ax - fx * nextW, ay - fy * nextH, nextW, nextH]);
+      userMoved = true;
       applyView(true);
     }
 
@@ -1215,6 +1263,7 @@
     }
 
     function handleTap(clientX, clientY) {
+      if (readOnly) return;
       const pt = clientToSvg(clientX, clientY);
       const cands = [];
       // paese sotto il dito (anche se coperto da un bersaglio trasparente dei marcatori)
@@ -1224,7 +1273,7 @@
         if (path) { cands.push(path.getAttribute('data-iso')); break; }
       }
       // marcatori entro il raggio da 44 px, dal più vicino
-      if (pt && markerItems.length) {
+      if (pt && markersOn && markerItems.length) {
         const maxDist = MARKER_HIT_RADIUS_PX * unitsPerPx();
         markerItems
           .map((item) => ({ iso: item.iso, d: Math.hypot(pt.x - item.cx, pt.y - item.cy) }))
@@ -1283,6 +1332,7 @@
         const dy = e.clientY - gesture.y;
         if (!gesture.moved && Math.hypot(dx, dy) < 8) return;
         gesture.moved = true;
+        userMoved = true;
         const u = unitsPerPx();
         vb = clampViewBox([gesture.vb[0] - dx * u, gesture.vb[1] - dy * u, gesture.vb[2], gesture.vb[3]]);
         applyView(false);
@@ -1295,9 +1345,10 @@
         const rect = svg.getBoundingClientRect();
         const fx = rect.width ? (midX - rect.left) / rect.width : 0.5;
         const fy = rect.height ? (midY - rect.top) / rect.height : 0.5;
-        const nextW = Math.min(WORLD_VIEW[2], Math.max(MIN_ZOOM_WIDTH, gesture.vb[2] * scale));
+        const nextW = Math.min(WORLD_VIEW[2] * MAX_VIEW_FACTOR, Math.max(MIN_ZOOM_WIDTH, gesture.vb[2] * scale));
         const nextH = nextW * (gesture.vb[3] / gesture.vb[2]);
         vb = clampViewBox([gesture.ax - fx * nextW, gesture.ay - fy * nextH, nextW, nextH]);
+        userMoved = true;
         applyView(true);
       }
     });
@@ -1330,11 +1381,12 @@
       text: code === 'world' ? t('map.world') : t('cont.' + code),
       onclick: () => {
         activeRegion = code;
+        userMoved = false;
         for (const btn of regionButtons) {
           btn.setAttribute('aria-pressed', btn === regionButtons[regionIds.indexOf(code)] ? 'true' : 'false');
         }
         const boxes = REGION_BOXES || computeRegionBoxes(svg);
-        vb = fitBox(boxes[code] || WORLD_VIEW);
+        vb = clampViewBox(fitBox(boxes[code] || WORLD_VIEW, code === 'world'));
         applyView(true);
       }
     }));
@@ -1352,17 +1404,42 @@
       }));
     frame.appendChild(zoomControls);
 
+    function focusBox(isos) {
+      let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+      for (const iso of isos) {
+        const path = countryMap.get(iso);
+        if (path) {
+          try {
+            const b = path.getBBox();
+            x1 = Math.min(x1, b.x); y1 = Math.min(y1, b.y);
+            x2 = Math.max(x2, b.x + b.width); y2 = Math.max(y2, b.y + b.height);
+          } catch (e) { /* ok */ }
+        }
+        for (const item of markerItems) {
+          if (item.iso !== iso) continue;
+          x1 = Math.min(x1, item.cx); y1 = Math.min(y1, item.cy);
+          x2 = Math.max(x2, item.cx); y2 = Math.max(y2, item.cy);
+        }
+      }
+      if (!Number.isFinite(x1)) return null;
+      const w = Math.max(FOCUS_MIN_WIDTH, (x2 - x1) * 1.6);
+      const h = Math.max(FOCUS_MIN_WIDTH * 0.5, (y2 - y1) * 1.6);
+      return [(x1 + x2) / 2 - w / 2, (y1 + y2) / 2 - h / 2, w, h];
+    }
+
     requestAnimationFrame(() => {
       if (!REGION_BOXES) REGION_BOXES = computeRegionBoxes(svg);
-      vb = fitBox(REGION_BOXES[activeRegion] || WORLD_VIEW);
+      const focus = options.focus && options.focus.length ? focusBox(options.focus) : null;
+      if (focus) activeRegion = null;
+      vb = clampViewBox(fitBox(focus || REGION_BOXES[activeRegion] || WORLD_VIEW, !focus && activeRegion === 'world'));
       applyView(true);
     });
 
     if (window.ResizeObserver) {
       new ResizeObserver(() => {
         const boxes = REGION_BOXES || computeRegionBoxes(svg);
-        if (activeRegion === 'world' && vb[2] >= WORLD_VIEW[2] - 1) {
-          vb = fitBox(boxes.world);
+        if (!userMoved && !gesture && activeRegion) {
+          vb = clampViewBox(fitBox(boxes[activeRegion] || boxes.world, activeRegion === 'world'));
         } else {
           vb = clampViewBox(vb);
         }
@@ -1372,11 +1449,9 @@
       window.addEventListener('resize', () => applyView(true));
     }
 
-    return el('div', { class: 'map-block' },
-      el('span', { class: 'field-label', text: t('map.label') }),
-      regionStrip,
+    return el('div', { class: 'map-block stage' + (readOnly ? ' is-readonly' : '') },
       frame,
-      pickBox);
+      readOnly ? null : el('div', { class: 'map-dock' }, pickBox, regionStrip));
   }
 
   // ------------------------------------------------------------------ avvio
