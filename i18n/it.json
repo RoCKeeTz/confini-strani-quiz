@@ -108,5 +108,6 @@
   "home.doneStamp": "Visto apposto · {score} km",
   "home.doneText": "Serie di oggi completata. Torna domani per la prossima spedizione.",
   "home.viewSummary": "Vedi il riepilogo",
-  "map.caption": "Proiezione Robinson · trascina o pizzica per esplorare"
+  "map.caption": "Proiezione Robinson · trascina o pizzica per esplorare",
+  "app.privacy": "Niente cookie né account. Contiamo visite e partite in forma anonima con Cloudflare Web Analytics; i tuoi progressi restano solo su questo dispositivo."
 }

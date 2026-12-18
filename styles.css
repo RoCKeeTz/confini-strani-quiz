@@ -474,6 +474,8 @@ a:focus-visible {
   color: var(--sepia);
 }
 
+.passport-footer .privacy-note { flex: 1 1 100%; margin: 0; font-size: 12px; line-height: 1.45; color: var(--sepia); }
+
 .footer-link {
   display: inline-flex;
   align-items: center;

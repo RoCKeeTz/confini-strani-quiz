@@ -343,6 +343,63 @@
     window.scrollTo(0, 0);
   }
 
+  // ------------------------------------------------------------------ statistiche anonime
+  // Ogni evento è una "pagina virtuale" (/e/<evento>/...) caricata in un riquadro invisibile e contata
+  // da Cloudflare Web Analytics, attivato sul progetto Pages: nessun cookie, nessun identificativo.
+  // Se il caricamento fallisce o un blocco pubblicità lo ferma, il gioco non se ne accorge.
+  const EVENT_BASE = 'e/';
+  const EVENT_FRAME_MS = 15000;
+  let trafficSource = null;
+
+  function slugPart(v) {
+    return String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  }
+
+  function deviceKind() {
+    try {
+      return (window.matchMedia && matchMedia('(pointer: coarse)').matches) || window.innerWidth < 768 ? 'mobile' : 'desktop';
+    } catch (e) { return 'desktop'; }
+  }
+
+  // Provenienza: utm_source se c'è, altrimenti il sito da cui si arriva (solo il dominio)
+  function trafficSourceOf() {
+    if (trafficSource !== null) return trafficSource;
+    let src = '';
+    try {
+      src = new URLSearchParams(location.search).get('utm_source') || '';
+      if (!src && document.referrer) {
+        const host = new URL(document.referrer).hostname;
+        if (host && host !== location.hostname) src = host.replace(/^www\./, '');
+      }
+    } catch (e) { src = ''; }
+    trafficSource = slugPart(src) || 'diretto';
+    return trafficSource;
+  }
+
+  function scoreBand(score) {
+    if (score >= 500) return '500-plus';
+    if (score >= 400) return '400-499';
+    if (score >= 200) return '200-399';
+    return '0-199';
+  }
+
+  function track(name, extra) {
+    if (location.protocol !== 'https:' && location.protocol !== 'http:') return; // anteprima da file
+    try {
+      const parts = [name, 's' + seriesNumber, lang(), deviceKind()].concat(extra || []).map(slugPart).filter(Boolean);
+      const frame = document.createElement('iframe');
+      frame.src = EVENT_BASE + parts.join('/') + '/';
+      frame.setAttribute('aria-hidden', 'true');
+      frame.setAttribute('tabindex', '-1');
+      frame.setAttribute('title', '');
+      frame.setAttribute('sandbox', 'allow-scripts');
+      frame.setAttribute('referrerpolicy', 'no-referrer');
+      frame.style.cssText = 'position:absolute;width:1px;height:1px;border:0;left:-9999px;top:-9999px;visibility:hidden';
+      document.body.appendChild(frame);
+      setTimeout(() => frame.remove(), EVENT_FRAME_MS);
+    } catch (e) { /* le statistiche non devono mai fermare il gioco */ }
+  }
+
   // ------------------------------------------------------------------ instradamento
   function route() {
     todayDate = romeDate();
@@ -461,7 +518,8 @@
             class: 'footer-link',
             href: CFG.SHARE_URL,
             text: CFG.SHARE_URL.replace(/^https?:\/\//, '')
-          }) : null))
+          }) : null,
+          el('p', { class: 'privacy-note', text: t('app.privacy') })))
     ];
   }
 
@@ -482,6 +540,8 @@
     if (!S.today) {
       S.today = { date: todayDate, answers: [], score: 0, finished: false, saverUsed: false };
       saveState();
+      // "ritorno" = su questo dispositivo è già stata completata almeno una serie (dato che resta locale)
+      track('quiz_start', [S.played > 0 ? 'ritorno' : 'nuovo', trafficSourceOf()]);
     }
     goToRound(S.today.answers.length);
   }
@@ -709,6 +769,7 @@
     S.today.answers.push({ kind: 'rarity', iso, valid, tier, pts, bonus });
     S.today.score += pts + bonus;
     saveState();
+    track('round_complete', ['r' + (idx + 1)]);
     setScreen(() => renderRarityReveal(idx), '#btnNext');
   }
 
@@ -788,6 +849,8 @@
     S.today.score += pts;
     completeSeries();
     saveState();
+    track('round_complete', ['r' + TOTAL_ROUNDS]);
+    track('quiz_complete', [scoreBand(S.today.score)]);
     setScreen(renderQuizReveal, '#btnNext');
   }
 
@@ -907,6 +970,7 @@
       el('button', {
         type: 'button', class: 'btn btn-primary', id: 'btnCopy', text: t('final.copy'),
         onclick: async () => {
+          track('share_click', ['copia']);
           const ok = await copyText(shareText());
           toast(ok ? t('final.copied') : t('final.copyFail'));
           if (!ok) {
@@ -922,7 +986,10 @@
     if (navigator.share) {
       buttons.push(el('button', {
         type: 'button', class: 'btn', id: 'btnShare', text: t('final.share'),
-        onclick: () => { navigator.share({ text: shareText() }).catch(() => {}); }
+        onclick: () => {
+          track('share_click', ['condividi']);
+          navigator.share({ text: shareText() }).catch(() => {});
+        }
       }));
     }
 

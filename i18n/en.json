@@ -108,5 +108,6 @@
   "home.doneStamp": "Stamped · {score} km",
   "home.doneText": "Today's series is complete. Come back tomorrow for the next expedition.",
   "home.viewSummary": "View summary",
-  "map.caption": "Robinson projection · drag or pinch to explore"
+  "map.caption": "Robinson projection · drag or pinch to explore",
+  "app.privacy": "No cookies, no accounts. We count visits and games anonymously with Cloudflare Web Analytics; your progress stays on this device only."
 }
