@@ -410,7 +410,7 @@ e apostrofi non contano. Si accetta solo un paese scelto dai suggerimenti o conf
 ## Statistiche anonime
 
 - Visite, provenienza, paesi e dispositivi: Cloudflare Web Analytics, attivato sul progetto Pages (lo script lo aggiunge Cloudflare al deploy; nessuna chiave nel repo, nessun cookie).
-- Eventi del gioco come "pagine virtuali" sotto `/e/` (la regola in `_redirects` mostra per tutte `e/index.html`, una pagina vuota):
+- Eventi del gioco come "pagine virtuali" sotto `/e/` (la regola in `_redirects` mostra per tutte `evento.html`, una pagina vuota):
   - `/e/quiz_start/s<serie>/<lingua>/<mobile|desktop>/<nuovo|ritorno>/<provenienza>/`
   - `/e/round_complete/s<serie>/<lingua>/<dispositivo>/r<1-5>/`
   - `/e/quiz_complete/s<serie>/<lingua>/<dispositivo>/<0-199|200-399|400-499|500-plus>/`
