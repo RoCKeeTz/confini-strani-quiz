@@ -108,5 +108,6 @@
   "home.doneStamp": "Abgestempelt · {score} km",
   "home.doneText": "Die heutige Serie ist abgeschlossen. Komm morgen für die nächste Expedition wieder.",
   "home.viewSummary": "Zusammenfassung ansehen",
-  "map.caption": "Robinson-Projektion · zum Erkunden ziehen oder zoomen"
+  "map.caption": "Robinson-Projektion · zum Erkunden ziehen oder zoomen",
+  "app.privacy": "Keine Cookies, kein Konto. Wir zählen Besuche und Spiele anonym mit Cloudflare Web Analytics; dein Fortschritt bleibt nur auf diesem Gerät."
 }

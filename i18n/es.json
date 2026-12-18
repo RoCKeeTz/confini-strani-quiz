@@ -108,5 +108,6 @@
   "home.doneStamp": "Sellado · {score} km",
   "home.doneText": "La serie de hoy está completa. Vuelve mañana para la próxima expedición.",
   "home.viewSummary": "Ver resumen",
-  "map.caption": "Proyección Robinson · arrastra o pellizca para explorar"
+  "map.caption": "Proyección Robinson · arrastra o pellizca para explorar",
+  "app.privacy": "Sin cookies ni cuentas. Contamos visitas y partidas de forma anónima con Cloudflare Web Analytics; tu progreso se queda solo en este dispositivo."
 }

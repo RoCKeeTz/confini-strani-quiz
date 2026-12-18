@@ -108,5 +108,6 @@
   "home.doneStamp": "Carimbado · {score} km",
   "home.doneText": "A série de hoje foi concluída. Volte amanhã para a próxima expedição.",
   "home.viewSummary": "Ver resumo",
-  "map.caption": "Projeção de Robinson · arraste ou faça pinça para explorar"
+  "map.caption": "Projeção de Robinson · arraste ou faça pinça para explorar",
+  "app.privacy": "Sem cookies nem contas. Contamos visitas e partidas de forma anônima com o Cloudflare Web Analytics; seu progresso fica só neste dispositivo."
 }

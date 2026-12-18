@@ -406,3 +406,14 @@ e apostrofi non contano. Si accetta solo un paese scelto dai suggerimenti o conf
 | 12 | 2026-12-25 | Capitali e città, Bandiere e simboli, Isole ed enclavi, Numeri | Quale paese ha la costa più lunga del mondo? |
 | 13 | 2026-12-26 | Confini, Fiumi e montagne, Capitali e città, Bandiere e simboli | Qual è l'unico paese attraversato sia dall'equatore sia dal Tropico del Capricorno? |
 | 14 | 2026-12-27 | Isole ed enclavi, Numeri, Confini, Fiumi e montagne | In quale paese si trova la maggior parte del deserto di Atacama, uno dei luoghi più aridi della Terra? |
+
+## Statistiche anonime
+
+- Visite, provenienza, paesi e dispositivi: Cloudflare Web Analytics, attivato sul progetto Pages (lo script lo aggiunge Cloudflare al deploy; nessuna chiave nel repo, nessun cookie).
+- Eventi del gioco come "pagine virtuali" sotto `/e/` (la regola in `_redirects` mostra per tutte `e/index.html`, una pagina vuota):
+  - `/e/quiz_start/s<serie>/<lingua>/<mobile|desktop>/<nuovo|ritorno>/<provenienza>/`
+  - `/e/round_complete/s<serie>/<lingua>/<dispositivo>/r<1-5>/`
+  - `/e/quiz_complete/s<serie>/<lingua>/<dispositivo>/<0-199|200-399|400-499|500-plus>/`
+  - `/e/share_click/s<serie>/<lingua>/<dispositivo>/<copia|condividi>/`
+- Dove leggerli: dashboard Cloudflare → Analytics e log → Web Analytics → rareborders.pages.dev → elenco delle pagine (filtra per `/e/`).
+- Se il caricamento dell'evento fallisce o viene bloccato, il gioco continua normalmente. Nell'anteprima da file non parte nessun evento.
