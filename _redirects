@@ -1,2 +1,3 @@
-# Eventi anonimi del gioco: tutte le pagine virtuali /e/... mostrano la stessa pagina vuota
-/e/*  /e/index.html  200
+# Eventi anonimi del gioco: tutte le pagine virtuali /e/... mostrano la stessa pagina vuota (evento.html).
+# La destinazione sta fuori da /e/, altrimenti Cloudflare ignora la regola
+/e/*  /evento  200

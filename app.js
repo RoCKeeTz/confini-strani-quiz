@@ -385,6 +385,7 @@
 
   function track(name, extra) {
     if (location.protocol !== 'https:' && location.protocol !== 'http:') return; // anteprima da file
+    if (window.top !== window.self) return; // mai eventi da dentro un riquadro
     try {
       const parts = [name, 's' + seriesNumber, lang(), deviceKind()].concat(extra || []).map(slugPart).filter(Boolean);
       const frame = document.createElement('iframe');
@@ -392,7 +393,6 @@
       frame.setAttribute('aria-hidden', 'true');
       frame.setAttribute('tabindex', '-1');
       frame.setAttribute('title', '');
-      frame.setAttribute('sandbox', 'allow-scripts');
       frame.setAttribute('referrerpolicy', 'no-referrer');
       frame.style.cssText = 'position:absolute;width:1px;height:1px;border:0;left:-9999px;top:-9999px;visibility:hidden';
       document.body.appendChild(frame);
